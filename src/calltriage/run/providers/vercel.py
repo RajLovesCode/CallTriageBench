@@ -35,16 +35,18 @@ def generate(
         if isinstance(content, bytes)
         else content
     )
-    body = json.dumps(
-        {
-            "model": model,
-            "temperature": 0,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": user_content},
-            ],
-        }
-    ).encode()
+    payload = {
+        "model": model,
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user_content},
+        ],
+    }
+    if model.startswith(("xiaomi/", "meta/")):
+        payload["reasoning"] = {"effort": "none"}
+    body = json.dumps(payload).encode()
     request = urllib.request.Request(
         "https://ai-gateway.vercel.sh/v1/chat/completions",
         data=body,
@@ -69,5 +71,9 @@ def generate(
                 raise RuntimeError(
                     f"AI Gateway retries exhausted after HTTP {error.code}"
                 ) from error
+            time.sleep(min(60, 2**attempt))
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == max_retries:
+                raise RuntimeError("AI Gateway network retries exhausted") from error
             time.sleep(min(60, 2**attempt))
     raise RuntimeError("AI Gateway request did not return")

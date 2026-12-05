@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -167,8 +168,21 @@ def run_model(
         ThreadPoolExecutor(max_workers=workers) as pool,
     ):
         futures = [pool.submit(evaluate, item) for item in pending]
+        errors = 0
         for future in as_completed(futures):
-            record = future.result()
+            try:
+                record = future.result()
+            except RuntimeError as error:
+                errors += 1
+                print(
+                    f"request failed; leave task uncached for retry: {error}",
+                    file=sys.stderr,
+                )
+                continue
             stream.write(json.dumps(record) + "\n")
             stream.flush()
+    if errors:
+        raise RuntimeError(
+            f"{errors} requests failed; rerun the same command to resume missing tasks"
+        )
     return output
