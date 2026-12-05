@@ -11,7 +11,7 @@ hear that cue and change its action.
 
 The headline test uses **65 matched pairs**. Each pair has:
 
-1. The same caller saying the same words.
+1. The same eleven lab scribe caller saying the same words.
 2. A routine version and a danger or escalation version.
 3. A correct score only when the model gets **both** versions right.
 
