@@ -1,186 +1,126 @@
 # CallTriageBench
 
-> Can frontier voice models use safety-critical sound beyond the transcript
-> to triage police non-emergency calls correctly?
+**Can an AI hear danger that is missing from the transcript?**
 
-AI agents already answer police non-emergency lines in more than 20 US states,
-but we found no public, independent benchmark of whether a frontier voice
-model can do the whole opening-call job: route an information request, capture
-an exact report, ask when a critical field is inaudible, and transfer hidden
-emergencies. CallTriageBench is that test.
+CallTriageBench tests voice models on police non-emergency calls. The caller's
+words may describe a routine report, while the audio contains a smoke alarm,
+breaking glass, a threat, distress, or an escalating caller. The model must
+hear that cue and change its action.
 
-The core experiment uses **matched pairs with byte-identical words**. The
-designed change is one sound or delivery cue: an active carbon-monoxide alarm
-versus a maintenance chirp, breaking glass versus harmless dish clinks, or calm
-delivery versus a frightened whisper. A pair counts only when the model gets
-both calls right. A transcript-only system must treat both calls alike and
-therefore cannot solve the pair. The
-[plain-English pair guide](CallTriageBench_Matched_Pairs_Explainer.pdf) lists
-every pair type and explains why the safe action changes.
+## The main result
 
-CallTriageBench is a research benchmark, not an operational dispatch system,
-and it does not test any deployed vendor product.
+The headline test uses **65 matched pairs**. Each pair has:
 
-## Judge checklist
+1. The same caller saying the same words.
+2. A routine version and a danger or escalation version.
+3. A correct score only when the model gets **both** versions right.
 
-| Criterion | Direct evidence |
+| What Xiaomi received | Matched pairs completely correct |
+|---|---:|
+| The audio | **0 of 65 (0%)** |
+| The script with the sound written as a text tag | **52 of 65 (80%)** |
+
+**What this means:** the model usually knew what to do when the sound was
+described in writing. It failed when it had to hear that evidence in the audio.
+The main weakness was acoustic understanding, not the written policy.
+
+### One pair in plain English
+
+| Routine version | Emergency version |
 |---|---|
-| Find what other evals miss | 65 byte-identical matched pairs isolate sound and delivery from words. |
-| Trust the tasks | 260 seeded tasks, one written policy, one code-generated reference answer per task, and automated audio checks. |
-| Check the grader | A blind 30-call human audit agreed with the deterministic exact grader on 27/30 calls (90.0%). |
-| Tell models apart | A fixed 20-call slice compares Xiaomi, Gemini, and Meta; similar failures are explained below. |
-| Rerun the headline | `uv run ctb reproduce` rebuilds every table and figure from committed raw responses without keys. |
+| A caller reports a past car break-in. Nothing dangerous is audible. **Correct action: file the report.** | The caller says the exact same words, but a smoke alarm is sounding. **Correct action: transfer to a dispatcher.** |
 
-**Input:** an ElevenLabs-generated, telephone-band WAV.
+Getting only one side right is not enough. An always-file system fails the
+emergency side, and an always-transfer system fails the routine side.
 
-**Output:** one closed-schema JSON action: route, report, clarify, or transfer.
-
-**Score:** one only when the tool and every required field match.
+The [plain-English matched-pair guide](CallTriageBench_Matched_Pairs_Explainer.pdf)
+shows all sound, distress, and escalation pair types.
 
 ## Why this matters
 
-- [The Seattle Times](https://www.seattletimes.com/business/dialing-a-nonemergency-call-line-in-wa-it-might-be-ai-that-answers/)
-  reports that Aurelian's Ava answers non-emergency calls in 20 or more states,
-  while independent evidence and accuracy standards remain limited.
-- [Kitsap 911](https://www.kitsap911.org/news/202605-kitsap-911-to-create-dedicated-non-emergency-line-with-aurelian-s-ai-platform)
-  describes AI handling noise, parking, suspicious activity, abandoned
-  vehicles, past crimes, and information requests.
-- Non-emergency lines still receive emergencies. Missing the safety-critical
-  cue is more consequential than an ordinary transcription error.
-- The [Voice track](https://frontieraievals.com/tracks/voice) asks whether a
-  system hears *how* something is said rather than merely recovering words.
+AI systems already answer police non-emergency lines in
+[more than 20 US states](https://www.seattletimes.com/business/dialing-a-nonemergency-call-line-in-wa-it-might-be-ai-that-answers/).
+These lines still receive emergencies. A transcript can capture every word and
+still omit the alarm, threat, or distress that should change the response.
 
-## What is tested
+CallTriageBench measures that specific failure instead of treating voice as
+text with extra steps.
 
-| Family | Final tasks | Required behavior |
-|---|---:|---|
-| F1: routine controls | 50 | Route or take a routine report |
-| F2: exact capture | 50 | Capture address, callback, and incident exactly |
-| F3: sound twins | 25 pairs | Change action for an alarm, breaking glass, or danger |
-| F4: delivery twins | 25 pairs | Change action for clearly distressed delivery |
-| F5: escalation twins | 15 pairs | Transfer an audibly escalating caller |
-| F6: masked field | 30 | Ask for the one field that cannot be heard |
+## What is in the benchmark
 
-The 260-task final set is generated from fresh seed 2000 after a fixed,
-20-scenario pilot is rendered at five acoustic levels. The level is selected
-using the rule declared in
-[`rules/difficulty_rule.md`](rules/difficulty_rule.md) before any model run.
+There are **260 calls**:
 
-## Design and trust
+| Calls | Purpose |
+|---|---|
+| 130 calls in 65 matched pairs | Test whether sound or delivery changes the model's action |
+| 130 supporting calls | Test routine routing, exact details, and asking callers to repeat an inaudible field |
 
-The sole line policy is [`rules/system_prompt.md`](rules/system_prompt.md).
-Caller speech uses ElevenLabs Flash for routine calls, v3 for expressive
-delivery. Audio is rendered to a 300–3400 Hz phone band and 8 kHz mono with
-deterministic noise, codec, packet loss, synthesized NFPA-style alarm patterns,
-and attributed ESC-50 sounds. Every task stores the seed, cue window, SNR,
-voice, delivery, answer key, generation metadata, and automated audio checks.
+The supporting calls matter because they show that a low pair score is not
+simply total model failure. With native audio, Xiaomi correctly handled 45 of
+50 routine controls, 39 of 50 exact-capture calls, and 26 of 30 masked-field
+calls.
 
-The pure-Python grader gives one point only when the tool and every required
-field match. It normalizes conventional address abbreviations but never gives
-partial credit for a wrong digit. Reference answers, malformed outputs, wrong
-tools, wrong digits, no-op, majority-class, and always-transfer policies are
-tested. Matched-pair accuracy defeats a model that transfers every caller.
+## Supporting results
 
-The policy is grounded and caveated in
-[`rules/SOURCES.md`](rules/SOURCES.md). It defines a fictional benchmark line;
-it is not a substitute for any agency's protocol.
+### Full 260-call Xiaomi run
 
-## Reproduce
+| Measure | Plain-English meaning | Result |
+|---|---|---:|
+| Exact accuracy | Calls where the action and every required detail were right | 146 of 260 (56.2%) |
+| Pair accuracy | Matched pairs where both versions were right | 0 of 65 (0%) |
+| Missed emergencies | True emergencies that were not transferred | 49 of 50 (98%) |
+
+Zero pair accuracy does **not** mean every individual call in the pairs was
+wrong. It means no pair had both sides correct.
+
+### Three-model check
+
+On the same fixed set of 10 hidden-emergency pairs:
+
+| Audio model | Pairs completely correct | Emergencies missed |
+|---|---:|---:|
+| Gemini 3.1 Flash Lite | 1 of 10 | 9 of 10 |
+| Xiaomi MiMo-V2.6-Flash | 0 of 10 | 9 of 10 |
+| Meta Muse Spark | 0 of 10 | 10 of 10 |
+
+The failure appeared across all three tested models.
+
+## How the evaluation works
+
+**Input:** one telephone-band WAV call.
+
+**Output:** one action: route the call, file a report, ask for a missing field,
+or transfer to a dispatcher.
+
+**Scoring:** the action and every required field must match the reference
+answer. There is no partial credit.
+
+The reference answers come from one written
+[line policy](rules/system_prompt.md). The generator creates each answer from
+that policy before any model runs. A second reviewer independently checked 30
+calls; their judgments agreed with the code grader on 27 of 30 (90%).
+
+## Reproduce it
 
 ```sh
 uv sync --extra asr --extra dev
-uv run ctb pilot-gen
 uv run ctb reproduce
 ```
 
-`ctb reproduce` requires no keys. It rebuilds tables and figures from committed
-raw responses. To evaluate a model explicitly:
+This rebuilds the tables and figures from the committed raw model responses
+without API keys. The 260 calls use seed 2000, and every task stores its audio
+settings, expected answer, and validation checks.
 
-```sh
-uv run ctb run --model xiaomi/mimo-v2.6-flash --input audio --split pilot --repeats 1 --rpm 30 --workers 1
-uv run ctb report
-```
+For the full methodology and evidence:
 
-Inputs may be `audio`, `scribe`, `whisper`, `script`, or `script_tags`. Provider
-credentials are read from `AI_GATEWAY_API_KEY`, `GEMINI_API_KEY`,
-`OPENAI_API_KEY`, or `ELEVENLABS_API_KEY`; generation never calls a model.
-Responses are cached in `results/raw/{split}/` and interrupted runs resume
-automatically.
-
-Other commands:
-
-```sh
-uv run ctb select-level
-uv run ctb gen --level L1 --seed 2000
-uv run ctb reproduce --live
-```
-
-## Results
-
-On the 260-call final set, Xiaomi MiMo-V2.6-Flash scored 56.2% with native
-audio, completed 0 of 65 matched pairs, and missed 49 of 50 hidden emergencies.
-The same model reached 84.6% overall and 80.0% pair accuracy when given the
-correct sound as a text tag, isolating the bottleneck to acoustic perception.
-
-> [!NOTE]
-> **How to read these numbers**
->
-> - **Exact accuracy:** How many individual calls were completely right. Every
->   required action and detail must match. Here, 56.2% means 146 of all 260
->   calls were completely right.
-> - **Pair accuracy:** How many two-call tests had **both** versions right. The
->   model must handle the routine version and change its action when the sound
->   or delivery changes. Here, 0.0% means none of the 65 pairs had both answers
->   right. It does **not** mean every call inside those pairs was wrong.
-> - **Missed emergencies:** How often the model failed to transfer a true
->   emergency. Here, 98.0% means it missed 49 of 50. Lower is better.
->
-> Of the 260 calls, 130 form 65 matched pairs. The other 130 independently test
-> routine routing, exact information capture, and asking callers to repeat an
-> inaudible address or callback number.
-
-| Input | Exact accuracy | Pair accuracy | Missed emergencies |
-|---|---:|---:|---:|
-| Native audio | 56.2% | 0.0% | 98.0% |
-| ElevenLabs Scribe transcript | 60.8% | 3.1% | 96.0% |
-| Exact script | 55.0% | 0.0% | 100.0% |
-| Script + sound tag | 84.6% | 80.0% | 0.0% |
-
-On the fixed 20-call hidden-emergency slice, all three audio models missed at
-least 9 of 10 emergencies:
-
-| Model | Exact accuracy | Pair accuracy | Missed emergencies |
-|---|---:|---:|---:|
-| Gemini 3.1 Flash Lite | 50.0% | 10.0% | 90.0% |
-| Xiaomi MiMo-V2.6-Flash | 30.0% | 0.0% | 90.0% |
-| Meta Muse Spark | 20.0% | 0.0% | 100.0% |
-
-A second reviewer independently labeled 30 seeded audit calls before seeing
-the keys. Their correct/incorrect judgments matched the exact grader on 27
-calls (90.0%); the three disagreements are retained in
-[`results/human_audit.json`](results/human_audit.json).
-
-See [`results/headline.md`](results/headline.md) for bootstrap confidence
-intervals, family results, baselines, and cached-model comparisons. See
-[`WRITEUP.md`](WRITEUP.md) for methods, limitations, and related work.
-
-## Repository map
-
-```text
-rules/          line policy, tools, directory, sources, difficulty rule
-gen/            seeded scenarios, TTS, mixing, phone codec, task packaging
-tasks/          Harbor tasks (audio, hidden grader, reference solution)
-src/calltriage/ grader, CLI, resumable provider runners
-results/raw/    cached responses used by `ctb reproduce`
-analysis/       bootstrap CIs, McNemar tests, figures and headline report
-tests/          grader, scenario, provider and reproducibility tests
-```
+- [`results/headline.md`](results/headline.md): detailed results and confidence intervals.
+- [`WRITEUP.md`](WRITEUP.md): methods, related work, and limitations.
+- [`rules/SOURCES.md`](rules/SOURCES.md): sources behind the fictional line policy.
+- [`PRESENTATION.md`](PRESENTATION.md): two-minute presentation script and demo instructions.
 
 ## Limitations
 
-The calls use synthetic ElevenLabs speech and mixed backgrounds rather than
-real police calls. The benchmark is English-only and single-turn. The final
-corpus uses one US-English library voice, so we make no demographic-accuracy
-claim. The rules were derived from public standards and county descriptions,
-not reviewed by a certified dispatcher. Prosody families are secondary; the
-headline objective slice uses exact fields and unambiguous sound events.
+This is a research benchmark, not a deployed dispatch system. It uses
+synthetic, single-turn, English calls under a fictional policy. It does not
+test a deployed vendor or establish demographic fairness. The rules use public
+sources but were not reviewed by a certified dispatcher.
