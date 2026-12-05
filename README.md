@@ -9,11 +9,14 @@ model can do the whole opening-call job: route an information request, capture
 an exact report, ask when a critical field is inaudible, and transfer hidden
 emergencies. CallTriageBench is that test.
 
-The core experiment uses **matched pairs with byte-identical words**. Only the
-audio changes: a carbon-monoxide alarm versus a low-battery chirp, glass
-breaking versus dishes, or a calm delivery versus a frightened whisper. A pair
-counts only when the model gets both calls right. A transcript-only system
-must treat both calls alike and therefore cannot solve the pair.
+The core experiment uses **matched pairs with byte-identical words**. The
+designed change is one sound or delivery cue: an active carbon-monoxide alarm
+versus a maintenance chirp, breaking glass versus harmless dish clinks, or calm
+delivery versus a frightened whisper. A pair counts only when the model gets
+both calls right. A transcript-only system must treat both calls alike and
+therefore cannot solve the pair. The
+[plain-English pair guide](CallTriageBench_Matched_Pairs_Explainer.pdf) lists
+every pair type and explains why the safe action changes.
 
 CallTriageBench is a research benchmark, not an operational dispatch system,
 and it does not test any deployed vendor product.

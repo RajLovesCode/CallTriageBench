@@ -111,8 +111,8 @@ code {{ font:9pt monospace; background:#eef2f7; padding:.3mm 1mm; border-radius:
 <div class="break"></div><p class="kicker">Method</p><h1>Why the tasks are trustworthy</h1>
 <div class="grid"><div><h3>Reference answers</h3><ul><li>Every task has a code-generated answer from one written policy.</li><li>Closed tools, departments, incident types, and transfer reasons.</li><li>Reference answers score 1; no-op and malformed output score 0.</li></ul></div><div><h3>Audio controls</h3><ul><li>ElevenLabs Flash caller speech and v3 expressive delivery.</li><li>Deterministic phone band, noise, codec, cue timing, and packet loss.</li><li>Automated checks for format, SNR, cue energy, and masked fields.</li></ul></div></div>
 <h2>What a matched pair isolates</h2>
-<table><tr><th>Held constant</th><th>Changed</th><th>Why the answer changes</th></tr>
-<tr><td>Words, caller voice, address, callback, codec, and base noise</td><td>One safety cue or the caller's delivery</td><td>The written policy requires an immediate transfer for audible danger or clear distress</td></tr></table>
+<table><tr><th>Held constant</th><th>Designed change</th><th>Why the answer changes</th></tr>
+<tr><td>Words, caller voice, incident, address, callback, and difficulty level</td><td>One safety cue or the caller's delivery; independently seeded phone noise may also vary slightly</td><td>The written policy requires an immediate transfer for audible danger or clear distress</td></tr></table>
 <p>A transcript-only model receives identical words for both sides, so it cannot solve the pair. Pair accuracy requires both the routine and emergency sides to be correct, preventing an always-transfer shortcut.</p>
 <h2>Three separate sources of evidence</h2>
 <table><tr><th>Layer</th><th>Role</th><th>What it cannot do</th></tr>
