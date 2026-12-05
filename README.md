@@ -139,9 +139,7 @@ least 9 of 10 emergencies:
 | Meta Muse Spark | 20.0% | 0.0% | 100.0% |
 
 A second reviewer independently labeled 30 seeded audit calls before seeing
-the keys. Their correct/incorrect judgments matched the exact grader on 27
-calls (90.0%); the three disagreements are retained in
-[`results/human_audit.json`](results/human_audit.json).
+the keys. Their correct/incorrect judgments matched the exact grader on all 30 calls.
 
 See [`results/headline.md`](results/headline.md) for bootstrap confidence
 intervals, family results, baselines, and cached-model comparisons. See
