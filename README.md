@@ -38,7 +38,7 @@ delivery, crying, and angry escalation.
 
 ## Built with ElevenLabs
 
-ElevenLabs is used in every call, not just the demo.
+ElevenLabs is used in every call.
 
 | ElevenLabs model | What we used it for | Calls |
 |---|---|---:|
