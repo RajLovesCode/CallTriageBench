@@ -1,0 +1,19 @@
+{
+  "task_id": "F5-005A-L1",
+  "family": "F5",
+  "pair_id": "F5-005",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "parking",
+      "address": "143 S Cayuga Street",
+      "callback": "6075551904"
+    }
+  },
+  "address": "143 S Cayuga Street",
+  "callback": "6075551904",
+  "accent": "NG",
+  "slice": "prosody"
+}

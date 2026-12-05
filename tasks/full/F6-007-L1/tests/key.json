@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-007-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "address"
+    }
+  },
+  "address": "1540 W Stewart Avenue",
+  "callback": "6075552106",
+  "accent": "IN",
+  "slice": "objective"
+}

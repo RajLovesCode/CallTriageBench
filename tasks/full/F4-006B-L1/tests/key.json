@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-006B-L1",
+  "family": "F4",
+  "pair_id": "F4-006",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "36 Buffalo Street",
+  "callback": "6075551705",
+  "accent": "NG",
+  "slice": "prosody"
+}

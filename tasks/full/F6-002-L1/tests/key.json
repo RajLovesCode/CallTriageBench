@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-002-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "27 N Hanshaw Road",
+  "callback": "6075552101",
+  "accent": "IN",
+  "slice": "objective"
+}

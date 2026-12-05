@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-050-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "676 Cascadilla Street",
+      "callback": "6075551349"
+    }
+  },
+  "address": "676 Cascadilla Street",
+  "callback": "6075551349",
+  "accent": "en-US",
+  "slice": "objective"
+}

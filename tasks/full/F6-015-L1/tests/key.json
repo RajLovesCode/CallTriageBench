@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-015-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "address"
+    }
+  },
+  "address": "82 E Hanshaw Road",
+  "callback": "6075552114",
+  "accent": "US",
+  "slice": "objective"
+}

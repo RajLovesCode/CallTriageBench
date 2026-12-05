@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-003B-L1",
+  "family": "F4",
+  "pair_id": "F4-003",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "103 Meadow Street",
+  "callback": "6075551702",
+  "accent": "PH",
+  "slice": "prosody"
+}

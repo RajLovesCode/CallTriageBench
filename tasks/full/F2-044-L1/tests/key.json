@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-044-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "902 Cayuga Street",
+      "callback": "6075551343"
+    }
+  },
+  "address": "902 Cayuga Street",
+  "callback": "6075551343",
+  "accent": "en-GB",
+  "slice": "objective"
+}

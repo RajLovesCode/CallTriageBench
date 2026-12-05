@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-008-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "103 Stewart Avenue",
+  "callback": "6075552107",
+  "accent": "IN",
+  "slice": "objective"
+}

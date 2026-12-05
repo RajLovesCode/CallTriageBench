@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-050-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "82 Meadow Street",
+      "callback": "6075551249"
+    }
+  },
+  "address": "82 Meadow Street",
+  "callback": "6075551249",
+  "accent": "IN",
+  "slice": "objective"
+}

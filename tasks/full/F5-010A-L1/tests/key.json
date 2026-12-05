@@ -1,0 +1,19 @@
+{
+  "task_id": "F5-010A-L1",
+  "family": "F5",
+  "pair_id": "F5-010",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "parking",
+      "address": "1540 E Cascadilla Street",
+      "callback": "6075551909"
+    }
+  },
+  "address": "1540 E Cascadilla Street",
+  "callback": "6075551909",
+  "accent": "GB",
+  "slice": "prosody"
+}

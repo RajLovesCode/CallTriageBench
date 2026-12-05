@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-007B-L1",
+  "family": "F3",
+  "pair_id": "F3-007",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "143 E Aurora Avenue",
+      "callback": "6075551506"
+    }
+  },
+  "address": "143 E Aurora Avenue",
+  "callback": "6075551506",
+  "accent": "AU",
+  "slice": "objective"
+}

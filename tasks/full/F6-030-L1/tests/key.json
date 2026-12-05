@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-030-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "143 E Taughannock Boulevard",
+  "callback": "6075552129",
+  "accent": "IN",
+  "slice": "objective"
+}

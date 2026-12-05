@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-012B-L1",
+  "family": "F3",
+  "pair_id": "F3-012",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "36 W Cayuga Street",
+      "callback": "6075551511"
+    }
+  },
+  "address": "36 W Cayuga Street",
+  "callback": "6075551511",
+  "accent": "NG",
+  "slice": "objective"
+}

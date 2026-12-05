@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-022A-L1",
+  "family": "F4",
+  "pair_id": "F4-022",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "418 S Coddington Road",
+      "callback": "6075551721"
+    }
+  },
+  "address": "418 S Coddington Road",
+  "callback": "6075551721",
+  "accent": "NG",
+  "slice": "prosody"
+}

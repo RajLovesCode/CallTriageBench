@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-012B-L1",
+  "family": "F4",
+  "pair_id": "F4-012",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "143 N Cumberland Avenue",
+  "callback": "6075551711",
+  "accent": "NG",
+  "slice": "prosody"
+}

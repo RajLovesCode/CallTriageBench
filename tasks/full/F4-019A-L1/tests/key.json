@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-019A-L1",
+  "family": "F4",
+  "pair_id": "F4-019",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "418 E Aurora Avenue",
+      "callback": "6075551718"
+    }
+  },
+  "address": "418 E Aurora Avenue",
+  "callback": "6075551718",
+  "accent": "IE",
+  "slice": "prosody"
+}

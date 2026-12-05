@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-004-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "1540 Taughannock Boulevard",
+      "callback": "6075551303"
+    }
+  },
+  "address": "1540 Taughannock Boulevard",
+  "callback": "6075551303",
+  "accent": "en-AU",
+  "slice": "objective"
+}

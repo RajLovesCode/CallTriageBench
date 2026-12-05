@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-018-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "14 S Buffalo Street",
+      "callback": "6075551317"
+    }
+  },
+  "address": "14 S Buffalo Street",
+  "callback": "6075551317",
+  "accent": "en-AU",
+  "slice": "objective"
+}

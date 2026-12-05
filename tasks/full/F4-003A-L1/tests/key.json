@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-003A-L1",
+  "family": "F4",
+  "pair_id": "F4-003",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "103 Meadow Street",
+      "callback": "6075551702"
+    }
+  },
+  "address": "103 Meadow Street",
+  "callback": "6075551702",
+  "accent": "PH",
+  "slice": "prosody"
+}

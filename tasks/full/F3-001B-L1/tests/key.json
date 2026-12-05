@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-001B-L1",
+  "family": "F3",
+  "pair_id": "F3-001",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "82 S Taughannock Boulevard",
+      "callback": "6075551500"
+    }
+  },
+  "address": "82 S Taughannock Boulevard",
+  "callback": "6075551500",
+  "accent": "GB",
+  "slice": "objective"
+}

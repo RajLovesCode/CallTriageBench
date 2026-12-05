@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-008B-L1",
+  "family": "F4",
+  "pair_id": "F4-008",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "22 S Stewart Avenue",
+  "callback": "6075551707",
+  "accent": "US",
+  "slice": "prosody"
+}

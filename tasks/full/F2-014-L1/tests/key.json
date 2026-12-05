@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-014-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "804 Hanshaw Road",
+      "callback": "6075551313"
+    }
+  },
+  "address": "804 Hanshaw Road",
+  "callback": "6075551313",
+  "accent": "en-PH",
+  "slice": "objective"
+}

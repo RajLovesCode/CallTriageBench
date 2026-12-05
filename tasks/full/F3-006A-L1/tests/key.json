@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-006A-L1",
+  "family": "F3",
+  "pair_id": "F3-006",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "103 N Meadow Street",
+  "callback": "6075551505",
+  "accent": "NG",
+  "slice": "objective"
+}

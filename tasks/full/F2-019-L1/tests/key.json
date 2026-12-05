@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-019-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "theft",
+      "address": "1540 Elmira Road",
+      "callback": "6075551318"
+    }
+  },
+  "address": "1540 Elmira Road",
+  "callback": "6075551318",
+  "accent": "en-IE",
+  "slice": "objective"
+}

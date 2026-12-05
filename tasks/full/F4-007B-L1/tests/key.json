@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-007B-L1",
+  "family": "F4",
+  "pair_id": "F4-007",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "103 S University Avenue",
+  "callback": "6075551706",
+  "accent": "IE",
+  "slice": "prosody"
+}

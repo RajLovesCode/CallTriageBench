@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-047-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "parking",
+      "address": "184 Cornell Street",
+      "callback": "6075551346"
+    }
+  },
+  "address": "184 Cornell Street",
+  "callback": "6075551346",
+  "accent": "en-IE",
+  "slice": "objective"
+}

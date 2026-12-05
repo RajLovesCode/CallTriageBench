@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-027-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "address"
+    }
+  },
+  "address": "27 E Cornell Street",
+  "callback": "6075552126",
+  "accent": "NG",
+  "slice": "objective"
+}

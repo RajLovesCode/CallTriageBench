@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-012-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "50 N Hanshaw Road",
+      "callback": "6075551311"
+    }
+  },
+  "address": "50 N Hanshaw Road",
+  "callback": "6075551311",
+  "accent": "en-IE",
+  "slice": "objective"
+}

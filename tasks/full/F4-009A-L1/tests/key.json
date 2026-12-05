@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-009A-L1",
+  "family": "F4",
+  "pair_id": "F4-009",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "14 Coddington Road",
+      "callback": "6075551708"
+    }
+  },
+  "address": "14 Coddington Road",
+  "callback": "6075551708",
+  "accent": "US",
+  "slice": "prosody"
+}

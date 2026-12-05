@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-017-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "parking",
+      "address": "472 Aurora Avenue",
+      "callback": "6075551316"
+    }
+  },
+  "address": "472 Aurora Avenue",
+  "callback": "6075551316",
+  "accent": "en-IN",
+  "slice": "objective"
+}

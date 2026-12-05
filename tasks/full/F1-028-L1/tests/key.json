@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-028-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "82 W Buffalo Street",
+      "callback": "6075551227"
+    }
+  },
+  "address": "82 W Buffalo Street",
+  "callback": "6075551227",
+  "accent": "AU",
+  "slice": "objective"
+}

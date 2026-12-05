@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-033-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "103 N Elmira Road",
+      "callback": "6075551332"
+    }
+  },
+  "address": "103 N Elmira Road",
+  "callback": "6075551332",
+  "accent": "en-IE",
+  "slice": "objective"
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-040-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "1540 Meadow Street",
+      "callback": "6075551339"
+    }
+  },
+  "address": "1540 Meadow Street",
+  "callback": "6075551339",
+  "accent": "en-IE",
+  "slice": "objective"
+}

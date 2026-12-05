@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-006-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "82 E Buffalo Street",
+      "callback": "6075551305"
+    }
+  },
+  "address": "82 E Buffalo Street",
+  "callback": "6075551305",
+  "accent": "en-NG",
+  "slice": "objective"
+}

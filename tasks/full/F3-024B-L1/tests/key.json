@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-024B-L1",
+  "family": "F3",
+  "pair_id": "F3-024",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "418 W Stewart Avenue",
+      "callback": "6075551523"
+    }
+  },
+  "address": "418 W Stewart Avenue",
+  "callback": "6075551523",
+  "accent": "GB",
+  "slice": "objective"
+}

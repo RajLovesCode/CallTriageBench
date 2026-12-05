@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-045-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "22 Stewart Avenue",
+      "callback": "6075551244"
+    }
+  },
+  "address": "22 Stewart Avenue",
+  "callback": "6075551244",
+  "accent": "NG",
+  "slice": "objective"
+}

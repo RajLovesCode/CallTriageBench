@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-049-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "theft",
+      "address": "22 W Seneca Street",
+      "callback": "6075551248"
+    }
+  },
+  "address": "22 W Seneca Street",
+  "callback": "6075551248",
+  "accent": "US",
+  "slice": "objective"
+}

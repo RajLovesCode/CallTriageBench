@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-018A-L1",
+  "family": "F4",
+  "pair_id": "F4-018",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "5050 W University Avenue",
+      "callback": "6075551717"
+    }
+  },
+  "address": "5050 W University Avenue",
+  "callback": "6075551717",
+  "accent": "US",
+  "slice": "prosody"
+}

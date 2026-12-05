@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-002A-L1",
+  "family": "F4",
+  "pair_id": "F4-002",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "103 W Elmira Road",
+      "callback": "6075551701"
+    }
+  },
+  "address": "103 W Elmira Road",
+  "callback": "6075551701",
+  "accent": "IE",
+  "slice": "prosody"
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-024A-L1",
+  "family": "F3",
+  "pair_id": "F3-024",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "418 W Stewart Avenue",
+  "callback": "6075551523",
+  "accent": "GB",
+  "slice": "objective"
+}

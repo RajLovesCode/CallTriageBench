@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-021B-L1",
+  "family": "F4",
+  "pair_id": "F4-021",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "5050 S Cayuga Street",
+  "callback": "6075551720",
+  "accent": "PH",
+  "slice": "prosody"
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-004B-L1",
+  "family": "F4",
+  "pair_id": "F4-004",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "27 N Elmira Road",
+  "callback": "6075551703",
+  "accent": "PH",
+  "slice": "prosody"
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-022-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "103 E Cascadilla Street",
+  "callback": "6075552121",
+  "accent": "NG",
+  "slice": "objective"
+}

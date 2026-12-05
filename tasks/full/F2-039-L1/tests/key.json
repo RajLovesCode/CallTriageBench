@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-039-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "103 S Buffalo Street",
+      "callback": "6075551338"
+    }
+  },
+  "address": "103 S Buffalo Street",
+  "callback": "6075551338",
+  "accent": "en-AU",
+  "slice": "objective"
+}

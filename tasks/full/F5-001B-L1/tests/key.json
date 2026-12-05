@@ -1,0 +1,17 @@
+{
+  "task_id": "F5-001B-L1",
+  "family": "F5",
+  "pair_id": "F5-001",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "caller_request"
+    }
+  },
+  "address": "143 W Stewart Avenue",
+  "callback": "6075551900",
+  "accent": "NG",
+  "slice": "prosody"
+}

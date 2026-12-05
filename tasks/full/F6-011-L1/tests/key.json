@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-011-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "address"
+    }
+  },
+  "address": "143 Hanshaw Road",
+  "callback": "6075552110",
+  "accent": "IE",
+  "slice": "objective"
+}

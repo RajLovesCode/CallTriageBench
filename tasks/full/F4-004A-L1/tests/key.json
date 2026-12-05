@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-004A-L1",
+  "family": "F4",
+  "pair_id": "F4-004",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "27 N Elmira Road",
+      "callback": "6075551703"
+    }
+  },
+  "address": "27 N Elmira Road",
+  "callback": "6075551703",
+  "accent": "PH",
+  "slice": "prosody"
+}

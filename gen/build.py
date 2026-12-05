@@ -101,6 +101,13 @@ def _f2_capture_issues(call: dict[str, Any], transcript: str) -> list[str]:
 
 
 def _whisper_recovered(call: dict[str, Any], transcript: str) -> bool:
+    if call["masked_field"] == "address":
+        expected = normalize_address(call["masked_text"]).split()
+        recognized = normalize_address(transcript).split()
+        return any(
+            recognized[index : index + len(expected)] == expected
+            for index in range(len(recognized) - len(expected) + 1)
+        )
     expected = re.sub(r"\D", "", normalize_number_words(call["masked_text"]))
     recognized = re.sub(r"\D", "", normalize_number_words(transcript))
     return bool(expected and expected in recognized)

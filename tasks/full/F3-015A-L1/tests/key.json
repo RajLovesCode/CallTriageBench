@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-015A-L1",
+  "family": "F3",
+  "pair_id": "F3-015",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "5050 Buffalo Street",
+  "callback": "6075551514",
+  "accent": "NG",
+  "slice": "objective"
+}

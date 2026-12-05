@@ -1,0 +1,17 @@
+{
+  "task_id": "F1-023-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "route_to",
+    "args": {
+      "department": "animal_control"
+    }
+  },
+  "address": null,
+  "callback": null,
+  "accent": "GB",
+  "slice": "objective"
+}

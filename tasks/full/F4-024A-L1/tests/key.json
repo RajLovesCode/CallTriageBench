@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-024A-L1",
+  "family": "F4",
+  "pair_id": "F4-024",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "14 N University Avenue",
+      "callback": "6075551723"
+    }
+  },
+  "address": "14 N University Avenue",
+  "callback": "6075551723",
+  "accent": "IE",
+  "slice": "prosody"
+}

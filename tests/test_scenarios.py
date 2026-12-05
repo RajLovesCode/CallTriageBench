@@ -1,6 +1,6 @@
 from collections import Counter, defaultdict
 
-from gen.build import _f2_capture_issues
+from gen.build import _f2_capture_issues, _whisper_recovered
 from gen.scenarios import make_full_scenarios, make_pilot_scenarios
 
 
@@ -91,3 +91,15 @@ def test_f2_whisper_capture_check_flags_missing_address_and_callback():
         "address",
         "callback",
     ]
+
+
+def test_masked_address_does_not_match_callback_digits():
+    call = {
+        "masked_field": "address",
+        "masked_text": "22 South Cascadilla Street",
+    }
+    transcript = (
+        "Someone left a car in front of my building overnight. "
+        "My callback number is 607 555 2122."
+    )
+    assert not _whisper_recovered(call, transcript)

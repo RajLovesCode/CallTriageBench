@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-022-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "1540 Cornell Street",
+      "callback": "6075551321"
+    }
+  },
+  "address": "1540 Cornell Street",
+  "callback": "6075551321",
+  "accent": "en-US",
+  "slice": "objective"
+}

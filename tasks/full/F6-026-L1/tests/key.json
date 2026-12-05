@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-026-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "50 N Aurora Avenue",
+  "callback": "6075552125",
+  "accent": "IE",
+  "slice": "objective"
+}

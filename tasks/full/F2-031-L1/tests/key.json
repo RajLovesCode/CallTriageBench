@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-031-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "theft",
+      "address": "5050 University Avenue",
+      "callback": "6075551330"
+    }
+  },
+  "address": "5050 University Avenue",
+  "callback": "6075551330",
+  "accent": "en-IN",
+  "slice": "objective"
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-032-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "82 Hanshaw Road",
+      "callback": "6075551231"
+    }
+  },
+  "address": "82 Hanshaw Road",
+  "callback": "6075551231",
+  "accent": "AU",
+  "slice": "objective"
+}

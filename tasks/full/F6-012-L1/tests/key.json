@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-012-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "143 N University Avenue",
+  "callback": "6075552111",
+  "accent": "GB",
+  "slice": "objective"
+}

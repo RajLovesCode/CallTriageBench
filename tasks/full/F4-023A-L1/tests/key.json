@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-023A-L1",
+  "family": "F4",
+  "pair_id": "F4-023",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "36 S Taughannock Boulevard",
+      "callback": "6075551722"
+    }
+  },
+  "address": "36 S Taughannock Boulevard",
+  "callback": "6075551722",
+  "accent": "PH",
+  "slice": "prosody"
+}

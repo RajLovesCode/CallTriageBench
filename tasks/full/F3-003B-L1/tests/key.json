@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-003B-L1",
+  "family": "F3",
+  "pair_id": "F3-003",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "103 Cayuga Street",
+      "callback": "6075551502"
+    }
+  },
+  "address": "103 Cayuga Street",
+  "callback": "6075551502",
+  "accent": "IN",
+  "slice": "objective"
+}

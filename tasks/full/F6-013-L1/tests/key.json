@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-013-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "address"
+    }
+  },
+  "address": "5050 S Coddington Road",
+  "callback": "6075552112",
+  "accent": "GB",
+  "slice": "objective"
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-011B-L1",
+  "family": "F3",
+  "pair_id": "F3-011",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "418 N Meadow Street",
+      "callback": "6075551510"
+    }
+  },
+  "address": "418 N Meadow Street",
+  "callback": "6075551510",
+  "accent": "IE",
+  "slice": "objective"
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-046-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "1540 Coddington Road",
+      "callback": "6075551345"
+    }
+  },
+  "address": "1540 Coddington Road",
+  "callback": "6075551345",
+  "accent": "en-AU",
+  "slice": "objective"
+}

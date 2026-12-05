@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-021A-L1",
+  "family": "F4",
+  "pair_id": "F4-021",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "5050 S Cayuga Street",
+      "callback": "6075551720"
+    }
+  },
+  "address": "5050 S Cayuga Street",
+  "callback": "6075551720",
+  "accent": "PH",
+  "slice": "prosody"
+}

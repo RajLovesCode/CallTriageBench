@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-011-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "parking",
+      "address": "287 Buffalo Street",
+      "callback": "6075551310"
+    }
+  },
+  "address": "287 Buffalo Street",
+  "callback": "6075551310",
+  "accent": "en-AU",
+  "slice": "objective"
+}

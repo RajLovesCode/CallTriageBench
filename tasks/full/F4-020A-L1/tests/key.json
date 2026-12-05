@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-020A-L1",
+  "family": "F4",
+  "pair_id": "F4-020",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "22 N Seneca Street",
+      "callback": "6075551719"
+    }
+  },
+  "address": "22 N Seneca Street",
+  "callback": "6075551719",
+  "accent": "US",
+  "slice": "prosody"
+}

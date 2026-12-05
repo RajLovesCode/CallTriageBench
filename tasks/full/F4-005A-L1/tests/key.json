@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-005A-L1",
+  "family": "F4",
+  "pair_id": "F4-005",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "36 Cayuga Street",
+      "callback": "6075551704"
+    }
+  },
+  "address": "36 Cayuga Street",
+  "callback": "6075551704",
+  "accent": "IN",
+  "slice": "prosody"
+}

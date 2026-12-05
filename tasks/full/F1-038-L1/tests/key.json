@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-038-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "14 S Buffalo Street",
+      "callback": "6075551237"
+    }
+  },
+  "address": "14 S Buffalo Street",
+  "callback": "6075551237",
+  "accent": "US",
+  "slice": "objective"
+}

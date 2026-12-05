@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-026-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "603 Cornell Street",
+      "callback": "6075551325"
+    }
+  },
+  "address": "603 Cornell Street",
+  "callback": "6075551325",
+  "accent": "en-IE",
+  "slice": "objective"
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-047-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "parking",
+      "address": "22 E Cayuga Street",
+      "callback": "6075551246"
+    }
+  },
+  "address": "22 E Cayuga Street",
+  "callback": "6075551246",
+  "accent": "IE",
+  "slice": "objective"
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-002-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "588 Dryden Road",
+      "callback": "6075551301"
+    }
+  },
+  "address": "588 Dryden Road",
+  "callback": "6075551301",
+  "accent": "en-GB",
+  "slice": "objective"
+}

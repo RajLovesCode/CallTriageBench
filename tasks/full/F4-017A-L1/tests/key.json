@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-017A-L1",
+  "family": "F4",
+  "pair_id": "F4-017",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "143 E Meadow Street",
+      "callback": "6075551716"
+    }
+  },
+  "address": "143 E Meadow Street",
+  "callback": "6075551716",
+  "accent": "US",
+  "slice": "prosody"
+}

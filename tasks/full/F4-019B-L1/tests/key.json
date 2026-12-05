@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-019B-L1",
+  "family": "F4",
+  "pair_id": "F4-019",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "418 E Aurora Avenue",
+  "callback": "6075551718",
+  "accent": "IE",
+  "slice": "prosody"
+}

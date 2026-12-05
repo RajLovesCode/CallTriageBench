@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-034-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "5050 Cornell Street",
+      "callback": "6075551333"
+    }
+  },
+  "address": "5050 Cornell Street",
+  "callback": "6075551333",
+  "accent": "en-NG",
+  "slice": "objective"
+}

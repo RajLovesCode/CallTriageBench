@@ -1,0 +1,17 @@
+{
+  "task_id": "F5-009B-L1",
+  "family": "F5",
+  "pair_id": "F5-009",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "caller_request"
+    }
+  },
+  "address": "22 E Buffalo Street",
+  "callback": "6075551908",
+  "accent": "US",
+  "slice": "prosody"
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-017A-L1",
+  "family": "F3",
+  "pair_id": "F3-017",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "14 W Elmira Road",
+  "callback": "6075551516",
+  "accent": "US",
+  "slice": "objective"
+}

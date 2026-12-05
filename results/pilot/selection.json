@@ -1,0 +1,13 @@
+{
+  "models": [
+    "xiaomi_mimo-v2.6-flash"
+  ],
+  "mean_audio_accuracy": {
+    "L1": 0.4,
+    "L2": 0.35,
+    "L3": 0.4,
+    "L4": 0.35,
+    "L5": 0.25
+  },
+  "selected_level": "L1"
+}

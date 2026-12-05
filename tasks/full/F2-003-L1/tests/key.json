@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-003-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "22 E Taughannock Boulevard",
+      "callback": "6075551302"
+    }
+  },
+  "address": "22 E Taughannock Boulevard",
+  "callback": "6075551302",
+  "accent": "en-IN",
+  "slice": "objective"
+}

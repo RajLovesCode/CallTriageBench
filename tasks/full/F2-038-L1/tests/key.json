@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-038-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "209 Meadow Street",
+      "callback": "6075551337"
+    }
+  },
+  "address": "209 Meadow Street",
+  "callback": "6075551337",
+  "accent": "en-IN",
+  "slice": "objective"
+}

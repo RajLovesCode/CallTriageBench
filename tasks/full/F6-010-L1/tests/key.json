@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-010-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "5050 S Elmira Road",
+  "callback": "6075552109",
+  "accent": "NG",
+  "slice": "objective"
+}

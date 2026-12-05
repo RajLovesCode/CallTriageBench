@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-039-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "36 N University Avenue",
+      "callback": "6075551238"
+    }
+  },
+  "address": "36 N University Avenue",
+  "callback": "6075551238",
+  "accent": "AU",
+  "slice": "objective"
+}

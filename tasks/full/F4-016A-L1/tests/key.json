@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-016A-L1",
+  "family": "F4",
+  "pair_id": "F4-016",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "22 Cayuga Street",
+      "callback": "6075551715"
+    }
+  },
+  "address": "22 Cayuga Street",
+  "callback": "6075551715",
+  "accent": "GB",
+  "slice": "prosody"
+}

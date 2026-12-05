@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-043-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "theft",
+      "address": "1540 W Meadow Street",
+      "callback": "6075551242"
+    }
+  },
+  "address": "1540 W Meadow Street",
+  "callback": "6075551242",
+  "accent": "AU",
+  "slice": "objective"
+}

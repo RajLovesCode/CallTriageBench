@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-042-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "5050 E Elmira Road",
+      "callback": "6075551341"
+    }
+  },
+  "address": "5050 E Elmira Road",
+  "callback": "6075551341",
+  "accent": "en-PH",
+  "slice": "objective"
+}

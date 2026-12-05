@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-018A-L1",
+  "family": "F3",
+  "pair_id": "F3-018",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "14 Aurora Avenue",
+  "callback": "6075551517",
+  "accent": "IE",
+  "slice": "objective"
+}

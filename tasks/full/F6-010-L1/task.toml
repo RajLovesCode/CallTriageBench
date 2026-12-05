@@ -1,0 +1,33 @@
+schema_version = "1.1"
+
+[task]
+name = "calltriagebench/F6-010-L1"
+description = "Audio-only non-emergency call triage scenario"
+authors = []
+keywords = ["voice", "triage", "audio"]
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+user = "agent"
+
+[environment]
+cpus = 1
+memory_mb = 1024
+storage_mb = 1024
+gpus = 0
+
+[metadata]
+family = "F6"
+level = "L1"
+seed = 102239
+cue_type = "masked_field"
+voice = "en-NG-EzinneNeural"
+delivery = "calm"
+slice = "objective"
+accent = "NG"
+cue_onset_sec = 7.438
+cue_offset_sec = 10.787
+masked_field = "callback"

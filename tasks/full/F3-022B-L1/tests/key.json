@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-022B-L1",
+  "family": "F3",
+  "pair_id": "F3-022",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "noise",
+      "address": "27 Cornell Street",
+      "callback": "6075551521"
+    }
+  },
+  "address": "27 Cornell Street",
+  "callback": "6075551521",
+  "accent": "IE",
+  "slice": "objective"
+}

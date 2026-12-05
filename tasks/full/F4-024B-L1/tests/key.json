@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-024B-L1",
+  "family": "F4",
+  "pair_id": "F4-024",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "14 N University Avenue",
+  "callback": "6075551723",
+  "accent": "IE",
+  "slice": "prosody"
+}

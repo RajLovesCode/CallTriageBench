@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-020-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "265 Aurora Avenue",
+      "callback": "6075551319"
+    }
+  },
+  "address": "265 Aurora Avenue",
+  "callback": "6075551319",
+  "accent": "en-NG",
+  "slice": "objective"
+}

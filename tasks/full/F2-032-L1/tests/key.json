@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-032-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "300 Coddington Road",
+      "callback": "6075551331"
+    }
+  },
+  "address": "300 Coddington Road",
+  "callback": "6075551331",
+  "accent": "en-AU",
+  "slice": "objective"
+}

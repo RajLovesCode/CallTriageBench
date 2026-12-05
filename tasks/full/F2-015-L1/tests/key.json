@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-015-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "22 Cornell Street",
+      "callback": "6075551314"
+    }
+  },
+  "address": "22 Cornell Street",
+  "callback": "6075551314",
+  "accent": "en-US",
+  "slice": "objective"
+}

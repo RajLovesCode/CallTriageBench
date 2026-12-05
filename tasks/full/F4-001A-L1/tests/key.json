@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-001A-L1",
+  "family": "F4",
+  "pair_id": "F4-001",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "50 Aurora Avenue",
+      "callback": "6075551700"
+    }
+  },
+  "address": "50 Aurora Avenue",
+  "callback": "6075551700",
+  "accent": "AU",
+  "slice": "prosody"
+}

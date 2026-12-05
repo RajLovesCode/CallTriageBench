@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-005-L1",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "parking",
+      "address": "436 Taughannock Boulevard",
+      "callback": "6075551304"
+    }
+  },
+  "address": "436 Taughannock Boulevard",
+  "callback": "6075551304",
+  "accent": "en-IE",
+  "slice": "objective"
+}

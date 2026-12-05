@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-025-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "address"
+    }
+  },
+  "address": "14 W Meadow Street",
+  "callback": "6075552124",
+  "accent": "US",
+  "slice": "objective"
+}

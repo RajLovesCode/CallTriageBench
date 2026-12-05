@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-048-L1",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "143 Meadow Street",
+      "callback": "6075551247"
+    }
+  },
+  "address": "143 Meadow Street",
+  "callback": "6075551247",
+  "accent": "PH",
+  "slice": "objective"
+}
