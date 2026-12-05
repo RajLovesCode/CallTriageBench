@@ -11,7 +11,7 @@ hear that cue and change its action.
 
 The headline test uses **65 matched pairs**. Each pair has:
 
-1. The same eleven lab scribe caller saying the same words.
+1. The same ElevenLabs caller voice saying the same words.
 2. A routine version and a danger or escalation version.
 3. A correct score only when the model gets **both** versions right.
 
@@ -35,6 +35,21 @@ emergency side, and an always-transfer system fails the routine side.
 
 The pairs cover alarms, breaking glass, threats, frightened or panicked
 delivery, crying, and angry escalation.
+
+## Built with ElevenLabs
+
+ElevenLabs is used in every call, not just the demo.
+
+| ElevenLabs model | What we used it for | Calls |
+|---|---|---:|
+| Flash v2.5 | Calm caller speech | 220 of 260 |
+| v3 | Panic, fear, crying, and angry escalation | 40 of 260 |
+| Scribe v2 | Transcript baseline: can the words alone catch the danger? | 260 of 260 |
+
+**Why it matters:** ElevenLabs lets us keep the caller and the words the same
+while changing only the tone or background sound. Running Scribe on every call
+shows what a transcript keeps (the words) and what it loses (the alarm or the
+fear in the voice).
 
 ## Why this matters
 
