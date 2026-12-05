@@ -1,0 +1,11 @@
+{
+  "county": "Cayuga County",
+  "line_name": "Cayuga County Non-Emergency Line",
+  "departments": {
+    "jail": "Inmates, visiting hours, and bail",
+    "records": "Copies of police and accident reports",
+    "animal_control": "Loose, injured, or nuisance animals",
+    "roads": "Potholes, downed signs, and road conditions",
+    "court": "Tickets, fines, and court dates"
+  }
+}

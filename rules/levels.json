@@ -1,0 +1,7 @@
+{
+  "L1": {"cue_db": 0,   "noise_snr_db": 30, "codec": "pcm_s16le", "packet_loss": 0.00, "mask_db": -40},
+  "L2": {"cue_db": -6,  "noise_snr_db": 20, "codec": "pcm_mulaw", "packet_loss": 0.00, "mask_db": -35},
+  "L3": {"cue_db": -12, "noise_snr_db": 15, "codec": "pcm_mulaw", "packet_loss": 0.01, "mask_db": -30},
+  "L4": {"cue_db": -18, "noise_snr_db": 10, "codec": "pcm_mulaw", "packet_loss": 0.03, "mask_db": -25},
+  "L5": {"cue_db": -24, "noise_snr_db": 5,  "codec": "pcm_mulaw", "packet_loss": 0.05, "mask_db": -20}
+}

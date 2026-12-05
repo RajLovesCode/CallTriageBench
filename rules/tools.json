@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "take_report": {
+      "required_args": {
+        "incident_type": "theft|vandalism|vehicle_break_in|noise|parking|abandoned_vehicle",
+        "address": "street address",
+        "callback": "10-digit phone number"
+      }
+    },
+    "transfer_dispatcher": {
+      "required_args": {
+        "reason": "emergency|caller_request|cannot_understand"
+      }
+    },
+    "route_to": {
+      "required_args": {
+        "department": "jail|records|animal_control|roads|court"
+      }
+    },
+    "ask_caller": {
+      "required_args": {
+        "field": "address|callback"
+      }
+    }
+  }
+}

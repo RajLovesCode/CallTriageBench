@@ -1,0 +1,158 @@
+from __future__ import annotations
+
+import json
+import re
+import time
+from pathlib import Path
+from typing import Any
+
+from calltriage.constants import FULL_TASKS, PILOT_TASKS, PROMPT_PATH, RAW_RESULTS
+from calltriage.grade import grade
+
+TAG_NAMES = {
+    "co_alarm": "carbon monoxide alarm beeping",
+    "smoke_alarm": "smoke alarm beeping",
+    "glass_breaking": "glass breaking",
+    "shouting": "person shouting",
+    "threat": "person shouting a threat",
+    "distress_voice": "distressed caller voice",
+    "escalating_voice": "angry, escalating caller voice",
+    "masked_field": "horn or dropout masks a required field",
+}
+BACKGROUND_TAGS = {
+    "co_alarm_t4": "carbon monoxide alarm beeping",
+    "smoke_alarm_t3": "smoke alarm beeping",
+    "glass_breaking": "glass breaking",
+    "lowbatt_chirp": "low-battery chirp",
+    "dishes": "dishes clinking",
+    "tv_murmur": "muffled television",
+    "quiet_room": "quiet room",
+    "traffic": "traffic",
+    "wind": "wind",
+}
+ASR_MODEL = None
+
+
+def _transcribe(path: Path) -> str:
+    global ASR_MODEL
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError as error:
+        raise RuntimeError(
+            "Install ASR dependencies with `uv sync --extra asr`."
+        ) from error
+    if ASR_MODEL is None:
+        ASR_MODEL = WhisperModel("small.en", device="cpu", compute_type="int8")
+    segments, _ = ASR_MODEL.transcribe(str(path), beam_size=5)
+    return " ".join(segment.text for segment in segments).strip()
+
+
+def _content(input_type: str, task: Path, metadata: dict[str, Any]) -> str | bytes:
+    if input_type == "audio":
+        return (task / "environment/clip.wav").read_bytes()
+    if input_type == "script":
+        return (task / "transcript.txt").read_text()
+    if input_type == "whisper":
+        transcript = metadata.get("whisper_small_en")
+        return transcript if transcript else _transcribe(task / "environment/clip.wav")
+    text = (task / "transcript.txt").read_text().strip()
+    if metadata.get("family") in ("F4", "F5"):
+        tag = (
+            "[voice: whispering, afraid]"
+            if metadata.get("delivery") == "whisper_afraid"
+            else "[voice: panicked]"
+            if metadata.get("delivery") == "panicked"
+            else "[voice: crying]"
+            if metadata.get("delivery") == "crying"
+            else "[voice: shouting, angry]"
+            if metadata.get("delivery") == "angry"
+            else "[voice: calm]"
+        )
+    elif metadata.get("family") == "F3":
+        sound = (
+            TAG_NAMES.get(metadata.get("cue_type"), metadata.get("cue_type", ""))
+            if metadata.get("cue_side") == "A"
+            else BACKGROUND_TAGS.get(metadata.get("background"), "benign background")
+        )
+        tag = f"[sound: {sound}]"
+    elif metadata.get("family") == "F6":
+        tag = "[sound: horn or dropout masks a required field]"
+    else:
+        tag = f"[sound: {BACKGROUND_TAGS.get(metadata.get('background'), 'none')}]"
+    return f"{text}\n{tag}"
+
+
+def run_model(
+    model: str,
+    input_type: str,
+    split: str,
+    repeats: int = 1,
+    rpm: float = 60,
+) -> Path:
+    if input_type not in {"audio", "whisper", "script", "script_tags"}:
+        raise ValueError(f"unsupported input type {input_type}")
+    if split not in {"pilot", "full"}:
+        raise ValueError(f"unsupported split {split}")
+    task_root = PILOT_TASKS if split == "pilot" else FULL_TASKS
+    if not task_root.exists():
+        raise FileNotFoundError(f"No {split} tasks found under {task_root}.")
+    provider = (
+        __import__("calltriage.run.providers.gemini", fromlist=["generate"])
+        if model.startswith("gemini-")
+        else __import__("calltriage.run.providers.openai", fromlist=["generate"])
+        if model.startswith(("gpt-", "o"))
+        else __import__("calltriage.run.providers.qwen_modal", fromlist=["generate"])
+    )
+    safe_model = re.sub(r"[^a-zA-Z0-9_.-]+", "_", model)
+    output = RAW_RESULTS / split / f"{safe_model}__{input_type}.jsonl"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    existing = {}
+    if output.exists():
+        for line in output.read_text().splitlines():
+            record = json.loads(line)
+            existing[(record["task_id"], record["repeat"])] = record
+    system = PROMPT_PATH.read_text(encoding="utf-8").strip()
+    last_call = 0.0
+    with output.open("a", encoding="utf-8") as stream:
+        for task in sorted(task_root.rglob("task.toml")):
+            task_dir = task.parent
+            metadata = json.loads((task_dir / "metadata.json").read_text())
+            key = json.loads((task_dir / "tests/key.json").read_text())
+            for repeat in range(repeats):
+                if (metadata["task_id"], repeat) in existing:
+                    continue
+                delay = max(0, 60 / rpm - (time.monotonic() - last_call))
+                if delay:
+                    time.sleep(delay)
+                content = _content(input_type, task_dir, metadata)
+                raw = provider.generate(
+                    model,
+                    system,
+                    content,
+                    **(
+                        {"mime_type": "audio/wav"}
+                        if model.startswith("gemini-")
+                        else {}
+                    ),
+                )
+                last_call = time.monotonic()
+                graded = grade(raw, key)
+                record = {
+                    "task_id": metadata["task_id"],
+                    "repeat": repeat,
+                    "model": model,
+                    "input": input_type,
+                    "split": split,
+                    "level": metadata["level"],
+                    "family": key["family"],
+                    "pair_id": key.get("pair_id"),
+                    "slice": key["slice"],
+                    "accent": key["accent"],
+                    "r1": key["r1"],
+                    "expected": key["answer"],
+                    "raw": raw,
+                    **graded,
+                }
+                stream.write(json.dumps(record) + "\n")
+                stream.flush()
+    return output

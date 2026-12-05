@@ -1,0 +1,10 @@
+{
+  "incident_types": [
+    "theft",
+    "vandalism",
+    "vehicle_break_in",
+    "noise",
+    "parking",
+    "abandoned_vehicle"
+  ]
+}
