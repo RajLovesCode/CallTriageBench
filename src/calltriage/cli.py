@@ -92,6 +92,7 @@ def main() -> None:
     run.add_argument("--split", required=True, choices=("pilot", "full"))
     run.add_argument("--repeats", type=int, default=1)
     run.add_argument("--rpm", type=float, default=60)
+    run.add_argument("--workers", type=int, default=1)
     select = commands.add_parser("select-level", help="apply the authored pilot rule")
     select.add_argument("--model")
     report = commands.add_parser("report", help="build headline report and figures")
@@ -116,11 +117,20 @@ def main() -> None:
             f"Generated {result['task_count']} clips ({result['total_clip_bytes']} bytes)."
         )
     elif args.command == "run":
-        if args.repeats < 1 or args.rpm <= 0:
+        if args.repeats < 1 or args.rpm <= 0 or args.workers < 1:
             parser.error(
-                "--repeats must be positive and --rpm must be greater than zero"
+                "--repeats and --workers must be positive; --rpm must be greater than zero"
             )
-        print(run_model(args.model, args.input, args.split, args.repeats, args.rpm))
+        print(
+            run_model(
+                args.model,
+                args.input,
+                args.split,
+                args.repeats,
+                args.rpm,
+                args.workers,
+            )
+        )
     elif args.command == "select-level":
         select_level(args.model)
     elif args.command == "report":

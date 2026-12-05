@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -88,6 +90,7 @@ def run_model(
     split: str,
     repeats: int = 1,
     rpm: float = 60,
+    workers: int = 1,
 ) -> Path:
     if input_type not in {"audio", "whisper", "script", "script_tags"}:
         raise ValueError(f"unsupported input type {input_type}")
@@ -114,47 +117,58 @@ def run_model(
             record = json.loads(line)
             existing[(record["task_id"], record["repeat"])] = record
     system = PROMPT_PATH.read_text(encoding="utf-8").strip()
-    last_call = 0.0
-    with output.open("a", encoding="utf-8") as stream:
-        for task in sorted(task_root.rglob("task.toml")):
-            task_dir = task.parent
-            metadata = json.loads((task_dir / "metadata.json").read_text())
-            key = json.loads((task_dir / "tests/key.json").read_text())
-            for repeat in range(repeats):
-                if (metadata["task_id"], repeat) in existing:
-                    continue
-                delay = max(0, 60 / rpm - (time.monotonic() - last_call))
-                if delay:
-                    time.sleep(delay)
-                content = _content(input_type, task_dir, metadata)
-                raw = provider.generate(
-                    model,
-                    system,
-                    content,
-                    **(
-                        {"mime_type": "audio/wav"}
-                        if model.startswith("gemini-")
-                        else {}
-                    ),
-                )
-                last_call = time.monotonic()
-                graded = grade(raw, key)
-                record = {
-                    "task_id": metadata["task_id"],
-                    "repeat": repeat,
-                    "model": model,
-                    "input": input_type,
-                    "split": split,
-                    "level": metadata["level"],
-                    "family": key["family"],
-                    "pair_id": key.get("pair_id"),
-                    "slice": key["slice"],
-                    "accent": key["accent"],
-                    "r1": key["r1"],
-                    "expected": key["answer"],
-                    "raw": raw,
-                    **graded,
-                }
-                stream.write(json.dumps(record) + "\n")
-                stream.flush()
+    pending = []
+    for task in sorted(task_root.rglob("task.toml")):
+        task_dir = task.parent
+        metadata = json.loads((task_dir / "metadata.json").read_text())
+        key = json.loads((task_dir / "tests/key.json").read_text())
+        for repeat in range(repeats):
+            if (metadata["task_id"], repeat) not in existing:
+                pending.append((task_dir, metadata, key, repeat))
+
+    rate_lock = threading.Lock()
+    next_call = [time.monotonic()]
+
+    def evaluate(item):
+        task_dir, metadata, key, repeat = item
+        with rate_lock:
+            now = time.monotonic()
+            call_at = max(now, next_call[0])
+            next_call[0] = call_at + 60 / rpm
+        if call_at > now:
+            time.sleep(call_at - now)
+        content = _content(input_type, task_dir, metadata)
+        raw = provider.generate(
+            model,
+            system,
+            content,
+            **({"mime_type": "audio/wav"} if model.startswith("gemini-") else {}),
+        )
+        graded = grade(raw, key)
+        return {
+            "task_id": metadata["task_id"],
+            "repeat": repeat,
+            "model": model,
+            "input": input_type,
+            "split": split,
+            "level": metadata["level"],
+            "family": key["family"],
+            "pair_id": key.get("pair_id"),
+            "slice": key["slice"],
+            "accent": key["accent"],
+            "r1": key["r1"],
+            "expected": key["answer"],
+            "raw": raw,
+            **graded,
+        }
+
+    with (
+        output.open("a", encoding="utf-8") as stream,
+        ThreadPoolExecutor(max_workers=workers) as pool,
+    ):
+        futures = [pool.submit(evaluate, item) for item in pending]
+        for future in as_completed(futures):
+            record = future.result()
+            stream.write(json.dumps(record) + "\n")
+            stream.flush()
     return output
