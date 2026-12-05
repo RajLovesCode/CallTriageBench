@@ -97,7 +97,9 @@ def run_model(
     if not task_root.exists():
         raise FileNotFoundError(f"No {split} tasks found under {task_root}.")
     provider = (
-        __import__("calltriage.run.providers.gemini", fromlist=["generate"])
+        __import__("calltriage.run.providers.vercel", fromlist=["generate"])
+        if "/" in model
+        else __import__("calltriage.run.providers.gemini", fromlist=["generate"])
         if model.startswith("gemini-")
         else __import__("calltriage.run.providers.openai", fromlist=["generate"])
         if model.startswith(("gpt-", "o"))

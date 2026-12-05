@@ -10,7 +10,7 @@ from calltriage.constants import PILOT_RAW, PILOT_TASKS, RESULTS
 from calltriage.run.runner import run_model
 
 
-def _read_level_results(model: str | None) -> dict[str, list[int]]:
+def _read_level_results(model: str | None) -> tuple[dict[str, list[int]], list[str]]:
     if not PILOT_RAW.exists():
         raise FileNotFoundError("No pilot audio results exist under results/raw/pilot.")
     files = sorted(PILOT_RAW.glob("*__audio.jsonl"))
@@ -22,18 +22,16 @@ def _read_level_results(model: str | None) -> dict[str, list[int]]:
     models = {path.name.split("__", 1)[0] for path in files}
     if not files:
         raise FileNotFoundError("No audio-native pilot results found.")
-    if not model and len(models) != 1:
-        raise ValueError("Pass --model when multiple audio-native models are present.")
     scores: dict[str, list[int]] = defaultdict(list)
     for path in files:
         for line in path.read_text().splitlines():
             record = json.loads(line)
             scores[record["level"]].append(int(record["reward"]))
-    return scores
+    return scores, sorted(models)
 
 
 def select_level(model: str | None = None) -> dict[str, Any]:
-    scores = _read_level_results(model)
+    scores, models = _read_level_results(model)
     means = {level: sum(values) / len(values) for level, values in scores.items()}
     qualifying = [level for level, score in means.items() if 0.35 <= score <= 0.80]
     selected = (
@@ -41,7 +39,11 @@ def select_level(model: str | None = None) -> dict[str, Any]:
         if qualifying
         else min(means, key=lambda level: (abs(means[level] - 0.575), int(level[1:])))
     )
-    result = {"model": model, "mean_audio_accuracy": means, "selected_level": selected}
+    result = {
+        "models": models,
+        "mean_audio_accuracy": means,
+        "selected_level": selected,
+    }
     output = RESULTS / "pilot" / "selection.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
