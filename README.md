@@ -122,6 +122,23 @@ audio, completed 0 of 65 matched pairs, and missed 49 of 50 hidden emergencies.
 The same model reached 84.6% overall and 80.0% pair accuracy when given the
 correct sound as a text tag, isolating the bottleneck to acoustic perception.
 
+> [!NOTE]
+> **How to read these numbers**
+>
+> - **Exact accuracy:** How many individual calls were completely right. Every
+>   required action and detail must match. Here, 56.2% means 146 of all 260
+>   calls were completely right.
+> - **Pair accuracy:** How many two-call tests had **both** versions right. The
+>   model must handle the routine version and change its action when the sound
+>   or delivery changes. Here, 0.0% means none of the 65 pairs had both answers
+>   right. It does **not** mean every call inside those pairs was wrong.
+> - **Missed emergencies:** How often the model failed to transfer a true
+>   emergency. Here, 98.0% means it missed 49 of 50. Lower is better.
+>
+> Of the 260 calls, 130 form 65 matched pairs. The other 130 independently test
+> routine routing, exact information capture, and asking callers to repeat an
+> inaudible address or callback number.
+
 | Input | Exact accuracy | Pair accuracy | Missed emergencies |
 |---|---:|---:|---:|
 | Native audio | 56.2% | 0.0% | 98.0% |
