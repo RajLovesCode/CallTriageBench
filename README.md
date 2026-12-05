@@ -33,8 +33,8 @@ The main weakness was acoustic understanding, not the written policy.
 Getting only one side right is not enough. An always-file system fails the
 emergency side, and an always-transfer system fails the routine side.
 
-The [plain-English matched-pair guide](CallTriageBench_Matched_Pairs_Explainer.pdf)
-shows all sound, distress, and escalation pair types.
+The pairs cover alarms, breaking glass, threats, frightened or panicked
+delivery, crying, and angry escalation.
 
 ## Why this matters
 
@@ -116,7 +116,8 @@ For the full methodology and evidence:
 - [`results/headline.md`](results/headline.md): detailed results and confidence intervals.
 - [`WRITEUP.md`](WRITEUP.md): methods, related work, and limitations.
 - [`rules/SOURCES.md`](rules/SOURCES.md): sources behind the fictional line policy.
-- [`PRESENTATION.md`](PRESENTATION.md): two-minute presentation script and demo instructions.
+- [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md): simple two-minute presentation script.
+- [`SLIDE_COPY.md`](SLIDE_COPY.md): minimal slide text and tables.
 
 ## Limitations
 
