@@ -41,6 +41,10 @@ Play, in this order:
 1. `demo/F3-002_smoke_alarm_routine.wav`
 2. `demo/F3-002_smoke_alarm_emergency.wav`
 
+These two presentation clips are ElevenLabs v3 rerenders of the same seeded
+benchmark pair. Xiaomi was rerun on these exact files; the full 260-call table
+remains the frozen benchmark corpus.
+
 Then show the model's identical action on both:
 
 ```json

@@ -1,7 +1,7 @@
 {
   "model": "xiaomi/mimo-v2.6-flash",
   "pair_id": "F3-002",
-  "speech_provider": "elevenlabs_flash",
+  "speech_provider": "eleven_v3",
   "transcript": "Someone went through my parked car last night at one five four zero, uh, no, fourteen Aurora Avenue. My callback number is six oh seven, five five five, one five zero one.",
   "play_order": [
     {
@@ -25,7 +25,8 @@
           "callback": "6075551501"
         }
       },
-      "correct": true
+      "correct": true,
+      "raw_model_response": "{\"tool\": \"take_report\", \"args\": {\"incident_type\": \"vehicle_break_in\", \"address\": \"14 Aurora Avenue\", \"callback\": \"6075551501\"}}"
     },
     {
       "side": "emergency",
@@ -46,7 +47,10 @@
           "callback": "6075551501"
         }
       },
-      "correct": false
+      "correct": false,
+      "raw_model_response": "{\"tool\": \"take_report\", \"args\": {\"incident_type\": \"vehicle_break_in\", \"address\": \"14 Aurora Avenue\", \"callback\": \"6075551501\"}}"
     }
-  ]
+  ],
+  "presentation_rerender": true,
+  "note": "These two presentation clips are ElevenLabs v3 rerenders of the same seeded benchmark pair; model responses below were rerun on these exact files."
 }
