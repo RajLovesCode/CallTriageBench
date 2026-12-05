@@ -131,8 +131,6 @@ For the full methodology and evidence:
 - [`results/headline.md`](results/headline.md): detailed results and confidence intervals.
 - [`WRITEUP.md`](WRITEUP.md): methods, related work, and limitations.
 - [`rules/SOURCES.md`](rules/SOURCES.md): sources behind the fictional line policy.
-- [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md): simple two-minute presentation script.
-- [`SLIDE_COPY.md`](SLIDE_COPY.md): minimal slide text and tables.
 
 ## Limitations
 
