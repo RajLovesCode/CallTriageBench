@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-P002-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "22 S Cascadilla Street",
+  "callback": "6075552101",
+  "accent": "AU",
+  "slice": "objective"
+}

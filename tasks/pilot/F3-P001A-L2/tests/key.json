@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-P001A-L2",
+  "family": "F3",
+  "pair_id": "F3-P001",
+  "level": "L2",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "82 S University Avenue",
+  "callback": "6075551500",
+  "accent": "IN",
+  "slice": "objective"
+}

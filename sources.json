@@ -1,0 +1,56 @@
+{
+  "url": "https://github.com/karolpiczak/ESC-50",
+  "attribution": "Karol J. Piczak, ESC-50: Dataset for Environmental Sound Classification",
+  "license": "CC BY-NC 3.0",
+  "files": [
+    {
+      "filename": "1-20133-A-39.wav",
+      "category": "glass_breaking",
+      "source_file": "20133",
+      "take": "A"
+    },
+    {
+      "filename": "1-84536-A-39.wav",
+      "category": "glass_breaking",
+      "source_file": "84536",
+      "take": "A"
+    },
+    {
+      "filename": "1-187207-A-20.wav",
+      "category": "crying_baby",
+      "source_file": "187207",
+      "take": "A"
+    },
+    {
+      "filename": "1-211527-A-20.wav",
+      "category": "crying_baby",
+      "source_file": "211527",
+      "take": "A"
+    },
+    {
+      "filename": "1-100032-A-0.wav",
+      "category": "dog",
+      "source_file": "100032",
+      "take": "A"
+    },
+    {
+      "filename": "1-110389-A-0.wav",
+      "category": "dog",
+      "source_file": "110389",
+      "take": "A"
+    },
+    {
+      "filename": "1-17124-A-43.wav",
+      "category": "car_horn",
+      "source_file": "17124",
+      "take": "A"
+    },
+    {
+      "filename": "1-19026-A-43.wav",
+      "category": "car_horn",
+      "source_file": "19026",
+      "take": "A"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-P002A-L2",
+  "family": "F3",
+  "pair_id": "F3-P002",
+  "level": "L2",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "143 S Aurora Avenue",
+  "callback": "6075551501",
+  "accent": "NG",
+  "slice": "objective"
+}

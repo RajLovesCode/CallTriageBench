@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-P002B-L2",
+  "family": "F3",
+  "pair_id": "F3-P002",
+  "level": "L2",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "143 S Aurora Avenue",
+      "callback": "6075551501"
+    }
+  },
+  "address": "143 S Aurora Avenue",
+  "callback": "6075551501",
+  "accent": "NG",
+  "slice": "objective"
+}

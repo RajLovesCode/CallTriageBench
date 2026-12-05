@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-P001A-L5",
+  "family": "F4",
+  "pair_id": "F4-P001",
+  "level": "L5",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "22 S Dryden Road",
+      "callback": "6075551700"
+    }
+  },
+  "address": "22 S Dryden Road",
+  "callback": "6075551700",
+  "accent": "AU",
+  "slice": "prosody"
+}

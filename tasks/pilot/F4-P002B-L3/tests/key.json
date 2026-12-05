@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-P002B-L3",
+  "family": "F4",
+  "pair_id": "F4-P002",
+  "level": "L3",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "5050 W Cumberland Avenue",
+  "callback": "6075551701",
+  "accent": "GB",
+  "slice": "prosody"
+}

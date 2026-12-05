@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-P003B-L5",
+  "family": "F3",
+  "pair_id": "F3-P003",
+  "level": "L5",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vandalism",
+      "address": "27 W Cornell Street",
+      "callback": "6075551502"
+    }
+  },
+  "address": "27 W Cornell Street",
+  "callback": "6075551502",
+  "accent": "US",
+  "slice": "objective"
+}

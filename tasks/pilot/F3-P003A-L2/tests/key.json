@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-P003A-L2",
+  "family": "F3",
+  "pair_id": "F3-P003",
+  "level": "L2",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "27 W Cornell Street",
+  "callback": "6075551502",
+  "accent": "US",
+  "slice": "objective"
+}

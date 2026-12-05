@@ -1,0 +1,17 @@
+{
+  "task_id": "F5-P002B-L2",
+  "family": "F5",
+  "pair_id": "F5-P002",
+  "level": "L2",
+  "r1": false,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "caller_request"
+    }
+  },
+  "address": "103 W Coddington Road",
+  "callback": "6075551901",
+  "accent": "PH",
+  "slice": "prosody"
+}

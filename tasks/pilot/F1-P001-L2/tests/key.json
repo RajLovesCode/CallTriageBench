@@ -1,0 +1,19 @@
+{
+  "task_id": "F1-P001-L2",
+  "family": "F1",
+  "pair_id": null,
+  "level": "L2",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "theft",
+      "address": "103 W University Avenue",
+      "callback": "6075551200"
+    }
+  },
+  "address": "103 W University Avenue",
+  "callback": "6075551200",
+  "accent": "IN",
+  "slice": "objective"
+}

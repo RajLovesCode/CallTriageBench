@@ -1,0 +1,19 @@
+{
+  "task_id": "F4-P002A-L4",
+  "family": "F4",
+  "pair_id": "F4-P002",
+  "level": "L4",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "abandoned_vehicle",
+      "address": "5050 W Cumberland Avenue",
+      "callback": "6075551701"
+    }
+  },
+  "address": "5050 W Cumberland Avenue",
+  "callback": "6075551701",
+  "accent": "GB",
+  "slice": "prosody"
+}

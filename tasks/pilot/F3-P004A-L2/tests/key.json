@@ -1,0 +1,17 @@
+{
+  "task_id": "F3-P004A-L2",
+  "family": "F3",
+  "pair_id": "F3-P004",
+  "level": "L2",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "418 Coddington Road",
+  "callback": "6075551503",
+  "accent": "IN",
+  "slice": "objective"
+}

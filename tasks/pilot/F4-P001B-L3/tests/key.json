@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-P001B-L3",
+  "family": "F4",
+  "pair_id": "F4-P001",
+  "level": "L3",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "22 S Dryden Road",
+  "callback": "6075551700",
+  "accent": "AU",
+  "slice": "prosody"
+}

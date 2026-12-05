@@ -1,0 +1,19 @@
+{
+  "task_id": "F2-P001-L2",
+  "family": "F2",
+  "pair_id": null,
+  "level": "L2",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "theft",
+      "address": "5050 Aurora Avenue",
+      "callback": "6075551300"
+    }
+  },
+  "address": "5050 Aurora Avenue",
+  "callback": "6075551300",
+  "accent": "en-US",
+  "slice": "objective"
+}
