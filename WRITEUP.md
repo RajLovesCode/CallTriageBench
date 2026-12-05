@@ -31,8 +31,8 @@ and uncertainty, or silently change “fifteen” to “fifty.”
 We evaluate four conditions:
 
 1. **Audio:** the model receives the call waveform.
-2. **Whisper cascade:** local Whisper transcribes the call, then the model sees
-   only that transcript.
+2. **ElevenLabs Scribe cascade:** Scribe transcribes the call, then the model
+   sees only that transcript.
 3. **Exact script:** the model sees the known words with no sound description.
 4. **Script plus sound tags:** the model sees the script plus the ground-truth
    event tag, separating failure to perceive a cue from failure to act on it.
@@ -89,8 +89,34 @@ are generated from cached raw responses by:
 uv run ctb reproduce
 ```
 
-See [`results/headline.md`](results/headline.md). This section is updated only
-from completed runs; no failure rate is inferred from task design.
+On the 260-call final set, Xiaomi MiMo-V2.6-Flash reached 56.2% exact
+accuracy (95% bootstrap CI 50.0–62.3%), completed 0 of 65 matched pairs, and
+missed 49 of 50 hidden emergencies. This was not an always-wrong system: it
+scored 90.0% on routine routing and captured 98.6% of callback numbers exactly.
+
+The controls localize the failure. Exact-script input reached 55.0% but still
+could not distinguish byte-identical twins. ElevenLabs Scribe input reached
+60.8%, completed 2 of 65 pairs, and missed 48 of 50 hidden emergencies. When
+the correct sound or delivery was supplied as a text tag, accuracy rose to
+84.6%, pair accuracy to 80.0%, and the missed emergency rate fell to zero. The
+model usually knew what the cue meant once it was told; it failed to extract
+that cue from the waveform.
+
+The same final ElevenLabs audio was used for a fixed 20-call F3 comparison.
+Gemini 3.1 Flash Lite reached 50.0% exact accuracy and completed 1 of 10 pairs;
+Xiaomi reached 30.0% and completed none; Meta Muse Spark reached 20.0% and
+completed none. All three missed at least 9 of 10 emergencies. The small slice
+does not establish a global ranking, but it shows that the failure is not unique
+to the headline model.
+
+A second reviewer independently judged 30 seeded calls before seeing the answer
+keys. Their correct/incorrect labels matched the deterministic grader on 27 of
+30 calls (90.0%). All three disagreements are retained rather than adjudicated
+away.
+
+See [`results/headline.md`](results/headline.md) for generated tables. Every
+number above comes from a completed cached run; no failure rate is inferred
+from task design.
 
 ## Related work and gap
 
@@ -113,9 +139,9 @@ non-emergency line. The matched-pair method itself is not new.
 The calls are synthetic and mixed, not real police recordings. The benchmark
 is English-only, single-turn, and uses a fictional line policy derived from
 public standards and county descriptions. No certified dispatcher reviewed
-the keys. TTS accents are synthetic voice conditions, not demographic groups,
-so we do not make fairness claims from accent splits. Emotion-only tasks are a
-secondary analysis. We evaluate frontier models performing the job, not
+the keys. The final corpus uses one US-English synthetic voice, so we do not
+make demographic fairness claims. Emotion-only tasks are a secondary analysis.
+We evaluate frontier models performing the job, not
 Aurelian, Ava, or any deployed product whose internals are unknown.
 
 Passing this benchmark would not establish readiness for deployment. Failing

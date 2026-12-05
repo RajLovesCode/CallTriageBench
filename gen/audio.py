@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import csv
 import hashlib
 import json
@@ -10,8 +11,10 @@ import math
 import os
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, cast
 
@@ -111,14 +114,35 @@ async def _edge_tts(text: str, voice: str, style: str, semaphore: asyncio.Semaph
     )
 
 
-def _elevenlabs(text: str, style: str) -> bytes:
+def _character_boundaries(alignment: dict[str, Any]) -> list[list[Any]]:
+    characters = alignment["characters"]
+    starts = alignment["character_start_times_seconds"]
+    ends = alignment["character_end_times_seconds"]
+    text = "".join(characters)
+    return [
+        [match.group(), starts[match.start()], ends[match.end() - 1]]
+        for match in re.finditer(r"[A-Za-z0-9']+", text)
+    ]
+
+
+def _elevenlabs(text: str, style: str) -> tuple[bytes, list[list[Any]]]:
     voice_id = os.environ.get("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM")
-    payload = json.dumps(
-        {"text": f"{STYLE_TAGS[style]} {text}", "model_id": "eleven_v3"}
-    ).encode()
+    prefix = STYLE_TAGS.get(style, "")
+    spoken_text = f"{prefix} {text}".strip()
+    model_id = (
+        os.environ.get("ELEVENLABS_CALM_MODEL", "eleven_flash_v2_5")
+        if style == "calm"
+        else "eleven_v3"
+    )
+    cache_key = _cache_key(text, voice_id, style, f"elevenlabs:{model_id}")
+    audio_cache = TTS_CACHE / f"{cache_key}.mp3"
+    alignment_cache = TTS_CACHE / f"{cache_key}.alignment.json"
+    if audio_cache.exists() and alignment_cache.exists():
+        return audio_cache.read_bytes(), json.loads(alignment_cache.read_text())
+    payload = json.dumps({"text": spoken_text, "model_id": model_id}).encode()
     request = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
-        "?output_format=mp3_44100_128",
+        "/with-timestamps?output_format=mp3_44100_128",
         data=payload,
         headers={
             "Content-Type": "application/json",
@@ -126,8 +150,22 @@ def _elevenlabs(text: str, style: str) -> bytes:
         },
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return response.read()
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                result = json.loads(response.read())
+            break
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == 4:
+                raise
+            time.sleep(2 ** (attempt + 1))
+    alignment = result.get("normalized_alignment") or result["alignment"]
+    boundaries = _character_boundaries(alignment)
+    audio = base64.b64decode(result["audio_base64"])
+    TTS_CACHE.mkdir(parents=True, exist_ok=True)
+    audio_cache.write_bytes(audio)
+    alignment_cache.write_text(json.dumps(boundaries))
+    return audio, boundaries
 
 
 def _decode_mp3(audio: bytes) -> np.ndarray:
@@ -174,18 +212,33 @@ def build_tts(calls: list[dict[str, Any]]):
     result = asyncio.run(run())
     fallback = set()
     if os.environ.get("ELEVENLABS_API_KEY"):
-        for call in calls:
-            style = call["delivery"]
-            if style == "calm":
-                continue
-            key = (call["caller_text"], call["voice"], style)
-            try:
-                result[key] = (_decode_mp3(_elevenlabs(key[0], style)), result[key][1])
-            except (urllib.error.URLError, TimeoutError) as error:
-                fallback.add(style)
-                print(f"ElevenLabs failure; using edge-tts for {style}: {error}")
+        call_requests = {
+            (call["caller_text"], call["voice"], call["delivery"]) for call in calls
+        }
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            futures = {
+                executor.submit(_elevenlabs, key[0], key[2]): key
+                for key in call_requests
+            }
+            for future in as_completed(futures):
+                key = futures[future]
+                try:
+                    audio, boundaries = future.result()
+                    result[key] = (_decode_mp3(audio), boundaries)
+                except (
+                    urllib.error.URLError,
+                    TimeoutError,
+                    KeyError,
+                    ValueError,
+                ) as error:
+                    if os.environ.get("CTB_REQUIRE_ELEVENLABS") == "1":
+                        raise RuntimeError(
+                            f"ElevenLabs generation failed for {key[2]}"
+                        ) from error
+                    fallback.add(key[2])
+                    print(f"ElevenLabs failure; using edge-tts for {key[2]}: {error}")
     else:
-        fallback = {call["delivery"] for call in calls if call["delivery"] != "calm"}
+        fallback = {call["delivery"] for call in calls}
     return result, sorted(fallback)
 
 
@@ -492,6 +545,21 @@ def render_call(
         elif call["mask_effect"] == "dropout":
             noise_signal[begin:end] = 0
 
+    speech_probe = resample_poly(speech_signal, PHONE_RATE, SPEECH_RATE)
+    noise_probe = resample_poly(noise_signal, PHONE_RATE, SPEECH_RATE)
+    speech_probe, _ = _drop_frames(
+        speech_probe, float(level_config["packet_loss"]), np.random.default_rng(seed)
+    )
+    noise_probe, _ = _drop_frames(
+        noise_probe, float(level_config["packet_loss"]), np.random.default_rng(seed)
+    )
+    probe_window = slice(int(voice_start * PHONE_RATE), int(voice_end * PHONE_RATE))
+    post_resample_snr = 20 * math.log10(
+        max(_rms(speech_probe[probe_window]), 1e-12)
+        / max(_rms(noise_probe[probe_window]), 1e-12)
+    )
+    noise_signal *= 10 ** ((post_resample_snr - level_config["noise_snr_db"]) / 20)
+
     mix = speech_signal + noise_signal + cue
     filtered = sosfilt(
         butter(5, [300, 3400], btype="bandpass", fs=SPEECH_RATE, output="sos"),
@@ -529,8 +597,8 @@ def render_call(
         "cue_present": cue_present,
         "cue_onset_sec": round(cue_begin, 3) if cue_present else None,
         "cue_offset_sec": round(cue_end, 3) if cue_present else None,
-        "voice": call["voice"],
-        "accent": call["accent"],
+        "voice": call.get("rendered_voice", call["voice"]),
+        "accent": call.get("rendered_accent", call["accent"]),
         "delivery": call["delivery"],
         "slice": call["slice"],
         "background": background,

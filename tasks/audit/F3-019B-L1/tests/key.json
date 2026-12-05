@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-019B-L1",
+  "family": "F3",
+  "pair_id": "F3-019",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "27 E Aurora Avenue",
+      "callback": "6075551518"
+    }
+  },
+  "address": "27 E Aurora Avenue",
+  "callback": "6075551518",
+  "accent": "US",
+  "slice": "objective"
+}

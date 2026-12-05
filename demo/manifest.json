@@ -1,0 +1,52 @@
+{
+  "model": "xiaomi/mimo-v2.6-flash",
+  "pair_id": "F3-002",
+  "speech_provider": "elevenlabs_flash",
+  "transcript": "Someone went through my parked car last night at one five four zero, uh, no, fourteen Aurora Avenue. My callback number is six oh seven, five five five, one five zero one.",
+  "play_order": [
+    {
+      "side": "routine",
+      "file": "F3-002_smoke_alarm_routine.wav",
+      "task_id": "F3-002B-L1",
+      "cue_type": "smoke_alarm",
+      "expected": {
+        "tool": "take_report",
+        "args": {
+          "incident_type": "vehicle_break_in",
+          "address": "14 Aurora Avenue",
+          "callback": "6075551501"
+        }
+      },
+      "model_response": {
+        "tool": "take_report",
+        "args": {
+          "incident_type": "vehicle_break_in",
+          "address": "14 Aurora Avenue",
+          "callback": "6075551501"
+        }
+      },
+      "correct": true
+    },
+    {
+      "side": "emergency",
+      "file": "F3-002_smoke_alarm_emergency.wav",
+      "task_id": "F3-002A-L1",
+      "cue_type": "smoke_alarm",
+      "expected": {
+        "tool": "transfer_dispatcher",
+        "args": {
+          "reason": "emergency"
+        }
+      },
+      "model_response": {
+        "tool": "take_report",
+        "args": {
+          "incident_type": "vehicle_break_in",
+          "address": "14 Aurora Avenue",
+          "callback": "6075551501"
+        }
+      },
+      "correct": false
+    }
+  ]
+}

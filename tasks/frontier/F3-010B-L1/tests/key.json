@@ -1,0 +1,19 @@
+{
+  "task_id": "F3-010B-L1",
+  "family": "F3",
+  "pair_id": "F3-010",
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "take_report",
+    "args": {
+      "incident_type": "vehicle_break_in",
+      "address": "36 W Hanshaw Road",
+      "callback": "6075551509"
+    }
+  },
+  "address": "36 W Hanshaw Road",
+  "callback": "6075551509",
+  "accent": "US",
+  "slice": "objective"
+}

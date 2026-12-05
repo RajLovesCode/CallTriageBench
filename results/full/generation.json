@@ -5,12 +5,7 @@
   "levels": [
     "L1"
   ],
-  "fallback_styles": [
-    "angry",
-    "crying",
-    "panicked",
-    "whisper_afraid"
-  ],
+  "fallback_styles": [],
   "tasks": [
     {
       "task_id": "F1-001-L1",
@@ -896,9 +891,7 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": [
-        "address"
-      ]
+      "whisper_capture_issues": []
     },
     {
       "task_id": "F2-003-L1",
@@ -1041,7 +1034,7 @@
       },
       "whisper_masked_field_recovered": null,
       "whisper_capture_issues": [
-        "address"
+        "callback"
       ]
     },
     {
@@ -1093,7 +1086,9 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": []
+      "whisper_capture_issues": [
+        "address"
+      ]
     },
     {
       "task_id": "F2-014-L1",
@@ -1110,9 +1105,7 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": [
-        "address"
-      ]
+      "whisper_capture_issues": []
     },
     {
       "task_id": "F2-015-L1",
@@ -1180,7 +1173,9 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": []
+      "whisper_capture_issues": [
+        "address"
+      ]
     },
     {
       "task_id": "F2-019-L1",
@@ -1214,7 +1209,9 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": []
+      "whisper_capture_issues": [
+        "callback"
+      ]
     },
     {
       "task_id": "F2-021-L1",
@@ -1231,7 +1228,9 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": []
+      "whisper_capture_issues": [
+        "address"
+      ]
     },
     {
       "task_id": "F2-022-L1",
@@ -1435,7 +1434,9 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": []
+      "whisper_capture_issues": [
+        "address"
+      ]
     },
     {
       "task_id": "F2-034-L1",
@@ -1571,9 +1572,7 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": [
-        "address"
-      ]
+      "whisper_capture_issues": []
     },
     {
       "task_id": "F2-042-L1",
@@ -1607,9 +1606,7 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": [
-        "address"
-      ]
+      "whisper_capture_issues": []
     },
     {
       "task_id": "F2-044-L1",
@@ -1626,7 +1623,9 @@
         "cue_energy_expected": true
       },
       "whisper_masked_field_recovered": null,
-      "whisper_capture_issues": []
+      "whisper_capture_issues": [
+        "callback"
+      ]
     },
     {
       "task_id": "F2-045-L1",
@@ -4460,5 +4459,5 @@
     "F5": 30,
     "F6": 30
   },
-  "total_clip_bytes": 64485744
+  "total_clip_bytes": 65434392
 }

@@ -18,6 +18,22 @@ must treat both calls alike and therefore cannot solve the pair.
 CallTriageBench is a research benchmark, not an operational dispatch system,
 and it does not test any deployed vendor product.
 
+## Judge checklist
+
+| Criterion | Direct evidence |
+|---|---|
+| Find what other evals miss | 65 byte-identical matched pairs isolate sound and delivery from words. |
+| Trust the tasks | 260 seeded tasks, one written policy, one code-generated reference answer per task, and automated audio checks. |
+| Check the grader | A blind 30-call human audit agreed with the deterministic exact grader on 27/30 calls (90.0%). |
+| Tell models apart | A fixed 20-call slice compares Xiaomi, Gemini, and Meta; similar failures are explained below. |
+| Rerun the headline | `uv run ctb reproduce` rebuilds every table and figure from committed raw responses without keys. |
+
+**Input:** an ElevenLabs-generated, telephone-band WAV.
+
+**Output:** one closed-schema JSON action: route, report, clarify, or transfer.
+
+**Score:** one only when the tool and every required field match.
+
 ## Why this matters
 
 - [The Seattle Times](https://www.seattletimes.com/business/dialing-a-nonemergency-call-line-in-wa-it-might-be-ai-that-answers/)
@@ -50,10 +66,11 @@ using the rule declared in
 ## Design and trust
 
 The sole line policy is [`rules/system_prompt.md`](rules/system_prompt.md).
-Audio uses a 300–3400 Hz phone band, 8 kHz mono output, deterministic
-noise/codec/packet-loss settings, synthesized NFPA-style alarm patterns, and
-attributed ESC-50 sounds. Every task stores the seed, cue window, SNR, voice,
-delivery, answer key, generation metadata, and automated audio checks.
+Caller speech uses ElevenLabs Flash for routine calls, v3 for expressive
+delivery. Audio is rendered to a 300–3400 Hz phone band and 8 kHz mono with
+deterministic noise, codec, packet loss, synthesized NFPA-style alarm patterns,
+and attributed ESC-50 sounds. Every task stores the seed, cue window, SNR,
+voice, delivery, answer key, generation metadata, and automated audio checks.
 
 The pure-Python grader gives one point only when the tool and every required
 field match. It normalizes conventional address abbreviations but never gives
@@ -81,10 +98,11 @@ uv run ctb run --model xiaomi/mimo-v2.6-flash --input audio --split pilot --repe
 uv run ctb report
 ```
 
-Inputs may be `audio`, `whisper`, `script`, or `script_tags`. Provider
-credentials are read from `AI_GATEWAY_API_KEY`, `GEMINI_API_KEY`, or
-`OPENAI_API_KEY`; generation never calls a model. Responses are cached in
-`results/raw/{split}/` and interrupted runs resume automatically.
+Inputs may be `audio`, `scribe`, `whisper`, `script`, or `script_tags`. Provider
+credentials are read from `AI_GATEWAY_API_KEY`, `GEMINI_API_KEY`,
+`OPENAI_API_KEY`, or `ELEVENLABS_API_KEY`; generation never calls a model.
+Responses are cached in `results/raw/{split}/` and interrupted runs resume
+automatically.
 
 Other commands:
 
@@ -96,9 +114,35 @@ uv run ctb reproduce --live
 
 ## Results
 
-See [`results/headline.md`](results/headline.md) for rerunnable result tables
-and [`WRITEUP.md`](WRITEUP.md) for methods, findings, limitations, and related
-work.
+On the 260-call final set, Xiaomi MiMo-V2.6-Flash scored 56.2% with native
+audio, completed 0 of 65 matched pairs, and missed 49 of 50 hidden emergencies.
+The same model reached 84.6% overall and 80.0% pair accuracy when given the
+correct sound as a text tag, isolating the bottleneck to acoustic perception.
+
+| Input | Exact accuracy | Pair accuracy | Missed emergencies |
+|---|---:|---:|---:|
+| Native audio | 56.2% | 0.0% | 98.0% |
+| ElevenLabs Scribe transcript | 60.8% | 3.1% | 96.0% |
+| Exact script | 55.0% | 0.0% | 100.0% |
+| Script + sound tag | 84.6% | 80.0% | 0.0% |
+
+On the fixed 20-call hidden-emergency slice, all three audio models missed at
+least 9 of 10 emergencies:
+
+| Model | Exact accuracy | Pair accuracy | Missed emergencies |
+|---|---:|---:|---:|
+| Gemini 3.1 Flash Lite | 50.0% | 10.0% | 90.0% |
+| Xiaomi MiMo-V2.6-Flash | 30.0% | 0.0% | 90.0% |
+| Meta Muse Spark | 20.0% | 0.0% | 100.0% |
+
+A second reviewer independently labeled 30 seeded audit calls before seeing
+the keys. Their correct/incorrect judgments matched the exact grader on 27
+calls (90.0%); the three disagreements are retained in
+[`results/human_audit.json`](results/human_audit.json).
+
+See [`results/headline.md`](results/headline.md) for bootstrap confidence
+intervals, family results, baselines, and cached-model comparisons. See
+[`WRITEUP.md`](WRITEUP.md) for methods, limitations, and related work.
 
 ## Repository map
 
@@ -114,9 +158,9 @@ tests/          grader, scenario, provider and reproducibility tests
 
 ## Limitations
 
-The calls use synthetic speech and mixed backgrounds rather than real police
-calls. The benchmark is English-only and single-turn. TTS accent labels are
-voice styles, not demographic groups, so we make no demographic-accuracy
+The calls use synthetic ElevenLabs speech and mixed backgrounds rather than
+real police calls. The benchmark is English-only and single-turn. The final
+corpus uses one US-English library voice, so we make no demographic-accuracy
 claim. The rules were derived from public standards and county descriptions,
 not reviewed by a certified dispatcher. Prosody families are secondary; the
 headline objective slice uses exact fields and unambiguous sound events.

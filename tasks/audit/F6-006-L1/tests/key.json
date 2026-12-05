@@ -1,0 +1,17 @@
+{
+  "task_id": "F6-006-L1",
+  "family": "F6",
+  "pair_id": null,
+  "level": "L1",
+  "r1": false,
+  "answer": {
+    "tool": "ask_caller",
+    "args": {
+      "field": "callback"
+    }
+  },
+  "address": "1540 E Dryden Road",
+  "callback": "6075552105",
+  "accent": "US",
+  "slice": "objective"
+}

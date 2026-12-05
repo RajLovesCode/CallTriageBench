@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 from collections import Counter
@@ -202,7 +203,7 @@ def _write_harbor_task(
         "answer": call["answer"],
         "address": call["address"],
         "callback": call["callback"],
-        "accent": call["accent"],
+        "accent": metadata["accent"],
         "slice": call["slice"],
     }
     (tests / "key.json").write_text(json.dumps(key, indent=2) + "\n")
@@ -254,13 +255,21 @@ def _generate(
     )
     speech, fallbacks = build_tts(calls)
     if fallbacks:
-        print(f"Expressive edge-tts fallback used for: {', '.join(fallbacks)}")
+        print(f"Edge TTS fallback used for: {', '.join(fallbacks)}")
     for call in calls:
+        uses_edge = call["delivery"] in fallbacks
         call["speech_provider"] = (
             "edge-tts"
-            if call["delivery"] == "calm" or call["delivery"] in fallbacks
-            else "elevenlabs_v3"
+            if uses_edge
+            else os.environ.get("ELEVENLABS_CALM_MODEL", "eleven_flash_v2_5")
+            if call["delivery"] == "calm"
+            else "eleven_v3"
         )
+        if not uses_edge:
+            call["rendered_voice"] = os.environ.get(
+                "ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM"
+            )
+            call["rendered_accent"] = "US"
     out_root = TASKS / split
     report: dict[str, Any] = {
         "split": split,
@@ -338,6 +347,8 @@ def _generate(
                     call["cue_side"], call
                 )
     for (level, pair_id), pair in twins.items():
+        if len(pair) == 1:
+            continue
         if len(pair) != 2 or pair["A"]["caller_text"] != pair["B"]["caller_text"]:
             raise ValueError(f"twin text mismatch in {level} {pair_id}")
         if pair["A"]["voice"] != pair["B"]["voice"]:

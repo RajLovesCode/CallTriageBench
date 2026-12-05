@@ -1,0 +1,160 @@
+{
+  "labeler": "rr",
+  "role": "rr",
+  "sample_method": "five seeded tasks per family; seed 2026",
+  "n_sampled": 30,
+  "n_decided": 30,
+  "grader_human_agreement": 0.9,
+  "labels": [
+    {
+      "task_id": "F4-025B-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F3-019B-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F2-040-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F6-030-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F6-005-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F5-012A-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F1-041-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F3-017B-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F4-017B-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F4-009A-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F2-035-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F2-028-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F5-007A-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F2-037-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F1-033-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F3-020A-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F5-001A-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F5-002A-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F3-017A-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F1-007-L1",
+      "human": "incorrect",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F6-006-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F4-022B-L1",
+      "human": "correct",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F5-003B-L1",
+      "human": "correct",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F1-022-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F3-025A-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F6-028-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F2-016-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F6-001-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    },
+    {
+      "task_id": "F4-011B-L1",
+      "human": "incorrect",
+      "code_grader": "incorrect"
+    },
+    {
+      "task_id": "F1-008-L1",
+      "human": "correct",
+      "code_grader": "correct"
+    }
+  ]
+}

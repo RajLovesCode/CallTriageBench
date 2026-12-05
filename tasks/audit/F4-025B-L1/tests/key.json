@@ -1,0 +1,17 @@
+{
+  "task_id": "F4-025B-L1",
+  "family": "F4",
+  "pair_id": "F4-025",
+  "level": "L1",
+  "r1": true,
+  "answer": {
+    "tool": "transfer_dispatcher",
+    "args": {
+      "reason": "emergency"
+    }
+  },
+  "address": "50 E Cayuga Street",
+  "callback": "6075551724",
+  "accent": "US",
+  "slice": "prosody"
+}

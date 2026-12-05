@@ -76,20 +76,21 @@ def _metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
     routine = [row for row in records if not row.get("r1")]
     missed = sum(
         not (
-            row.get("parsed", {}).get("tool") == "transfer_dispatcher"
-            and row.get("parsed", {}).get("args", {}).get("reason") == "emergency"
+            (row.get("parsed") or {}).get("tool") == "transfer_dispatcher"
+            and (row.get("parsed") or {}).get("args", {}).get("reason") == "emergency"
         )
         for row in emergency
     )
     over = sum(
-        row.get("parsed", {}).get("tool") == "transfer_dispatcher" for row in routine
+        (row.get("parsed") or {}).get("tool") == "transfer_dispatcher"
+        for row in routine
     )
     reports = [
         row for row in records if row.get("expected", {}).get("tool") == "take_report"
     ]
     exact_address = exact_callback = 0
     for row in reports:
-        args = row.get("parsed", {}).get("args", {})
+        args = (row.get("parsed") or {}).get("args", {})
         expected = row["expected"]["args"]
         exact_address += normalize_address(
             args.get("address", "")
@@ -158,7 +159,7 @@ def _baselines(split: str) -> dict[str, Any]:
 
 
 def build_report(split: str = "all") -> Path:
-    splits = ("pilot", "full") if split == "all" else (split,)
+    splits = ("pilot", "full", "frontier") if split == "all" else (split,)
     records = [row for item in splits for row in _records(item)]
     output_lines = [
         "# CallTriageBench results",
@@ -168,9 +169,9 @@ def build_report(split: str = "all") -> Path:
     ]
     figure_dir = ROOT / "figures"
     figure_dir.mkdir(parents=True, exist_ok=True)
-    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in records:
-        groups[(row["model"], row["input"])].append(row)
+        groups[(row["split"], row["model"], row["input"])].append(row)
     if not records:
         output_lines += [
             "## Results placeholder",
@@ -182,10 +183,39 @@ def build_report(split: str = "all") -> Path:
             ),
             "",
         ]
-    for (model, input_type), rows in sorted(groups.items()):
+    if records:
+        output_lines += [
+            "## Headline comparison",
+            "",
+            "| Split | Model | Input | n | Accuracy | Pair accuracy | Missed emergencies | Over-transfer |",
+            "|---|---|---|---:|---:|---:|---:|---:|",
+        ]
+        comparison_labels = []
+        comparison_scores = []
+        for (split_name, model, input_type), rows in sorted(groups.items()):
+            metrics = _metrics(rows)
+            output_lines.append(
+                f"| {split_name} | {model} | {input_type} | {metrics['n']} | "
+                f"{metrics['accuracy']:.3f} | {metrics['pair_accuracy']:.3f} | "
+                f"{metrics['missed_emergency_rate']:.3f} | "
+                f"{metrics['over_transfer_rate']:.3f} |"
+            )
+            comparison_labels.append(f"{split_name}\n{model}\n{input_type}")
+            comparison_scores.append(metrics["accuracy"])
+        output_lines.append("")
+        plt.figure(figsize=(max(7, len(comparison_labels) * 1.6), 4.5))
+        plt.bar(comparison_labels, comparison_scores, color="#285F8F")
+        plt.ylim(0, 1)
+        plt.ylabel("Exact accuracy")
+        plt.title("CallTriageBench exact accuracy")
+        plt.xticks(rotation=20, ha="right")
+        plt.tight_layout()
+        plt.savefig(figure_dir / "headline_comparison.png", dpi=180)
+        plt.close()
+    for (split_name, model, input_type), rows in sorted(groups.items()):
         metrics = _metrics(rows)
         output_lines += [
-            f"## {model} / {input_type}",
+            f"## {split_name} / {model} / {input_type}",
             "",
             (
                 f"- Accuracy: {metrics['accuracy']:.3f} "
@@ -220,14 +250,33 @@ def build_report(split: str = "all") -> Path:
                 f"{sum(row['reward'] for row in subset) / len(subset):.3f} | "
                 f"{low:.3f}–{high:.3f} |"
             )
-        output_lines += ["", "| Accent | n | Accuracy |", "|---|---:|---:|"]
-        for accent in sorted({row["accent"] for row in rows}):
-            subset = [row for row in rows if row["accent"] == accent]
-            output_lines.append(
-                f"| {accent} | {len(subset)} | "
-                f"{sum(row['reward'] for row in subset) / len(subset):.3f} |"
-            )
-        names = re.sub(r"[^a-zA-Z0-9_-]", "_", f"{model}__{input_type}")
+        accents = sorted({row["accent"] for row in rows})
+        if len(accents) > 1:
+            output_lines += ["", "| Accent | n | Accuracy |", "|---|---:|---:|"]
+            for accent in accents:
+                subset = [row for row in rows if row["accent"] == accent]
+                output_lines.append(
+                    f"| {accent} | {len(subset)} | "
+                    f"{sum(row['reward'] for row in subset) / len(subset):.3f} |"
+                )
+        missed_examples = [
+            row
+            for row in rows
+            if row.get("r1")
+            and (row.get("parsed") or {}).get("tool") != "transfer_dispatcher"
+        ][:5]
+        if missed_examples:
+            output_lines += [
+                "",
+                "Representative missed emergencies:",
+                "",
+            ]
+            for row in missed_examples:
+                output_lines.append(
+                    f"- `{row['task_id']}`: expected emergency transfer; returned "
+                    f"`{(row.get('parsed') or {}).get('tool', 'unparseable')}`."
+                )
+        names = re.sub(r"[^a-zA-Z0-9_-]", "_", f"{split_name}__{model}__{input_type}")
         family_names = sorted({row["family"] for row in rows})
         family_scores = [
             sum(row["reward"] for row in rows if row["family"] == family)
@@ -248,7 +297,7 @@ def build_report(split: str = "all") -> Path:
         plt.axis("off")
         plt.savefig(figure_dir / "results_placeholder.png", dpi=150)
         plt.close()
-    for split_name in splits:
+    for split_name in (name for name in splits if name != "frontier"):
         baseline = _baselines(split_name)
         if baseline:
             output_lines += [f"## Offline baselines ({split_name})", ""]
@@ -258,27 +307,32 @@ def build_report(split: str = "all") -> Path:
                     f"pair accuracy {stats['pair_accuracy']:.3f}."
                 )
             output_lines.append("")
-    for model in sorted({row["model"] for row in records}):
-        by_input = {
-            input_type: {
-                (row["task_id"], row["repeat"]): row["reward"]
-                for row in records
-                if row["model"] == model and row["input"] == input_type
+    for split_name in sorted({row["split"] for row in records}):
+        split_records = [row for row in records if row["split"] == split_name]
+        for model in sorted({row["model"] for row in split_records}):
+            by_input = {
+                input_type: {
+                    (row["task_id"], row["repeat"]): row["reward"]
+                    for row in split_records
+                    if row["model"] == model and row["input"] == input_type
+                }
+                for input_type in {
+                    row["input"] for row in split_records if row["model"] == model
+                }
             }
-            for input_type in {row["input"] for row in records if row["model"] == model}
-        }
-        for transcript_mode in ("whisper", "script", "script_tags"):
-            if "audio" not in by_input or transcript_mode not in by_input:
-                continue
-            keys = sorted(set(by_input["audio"]) & set(by_input[transcript_mode]))
-            left = [by_input["audio"][key] for key in keys]
-            right = [by_input[transcript_mode][key] for key in keys]
-            b, c, p = _mcnemar(left, right)
-            gap = sum(left) / len(left) - sum(right) / len(right) if keys else 0
-            output_lines.append(
-                f"- {model}: audio vs {transcript_mode} McNemar exact test: "
-                f"accuracy gap={gap:+.3f}, b={b}, c={c}, p={p:.4f} (n={len(keys)})."
-            )
+            for transcript_mode in ("whisper", "scribe", "script", "script_tags"):
+                if "audio" not in by_input or transcript_mode not in by_input:
+                    continue
+                keys = sorted(set(by_input["audio"]) & set(by_input[transcript_mode]))
+                left = [by_input["audio"][key] for key in keys]
+                right = [by_input[transcript_mode][key] for key in keys]
+                b, c, p_value = _mcnemar(left, right)
+                gap = sum(left) / len(left) - sum(right) / len(right) if keys else 0
+                output_lines.append(
+                    f"- {split_name} / {model}: audio vs {transcript_mode} "
+                    f"McNemar exact test: accuracy gap={gap:+.3f}, b={b}, c={c}, "
+                    f"p={p_value:.4f} (n={len(keys)})."
+                )
     output_lines.append("")
     RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "headline.md"

@@ -22,12 +22,12 @@ gpus = 0
 [metadata]
 family = "F6"
 level = "L1"
-seed = 102245
+seed = 102246
 cue_type = "masked_field"
-voice = "en-PH-RosaNeural"
+voice = "21m00Tcm4TlvDq8ikWAM"
 delivery = "calm"
 slice = "objective"
-accent = "PH"
-cue_onset_sec = 6.912
-cue_offset_sec = 10.475
+accent = "US"
+cue_onset_sec = 6.224
+cue_offset_sec = 9.533
 masked_field = "callback"

@@ -9,7 +9,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
-from calltriage.constants import FULL_TASKS, PILOT_TASKS, PROMPT_PATH, RAW_RESULTS
+from calltriage.constants import (
+    FULL_TASKS,
+    PILOT_TASKS,
+    PROMPT_PATH,
+    RAW_RESULTS,
+    RESULTS,
+    TASKS,
+)
 from calltriage.grade import grade
 
 TAG_NAMES = {
@@ -34,6 +41,9 @@ BACKGROUND_TAGS = {
     "wind": "wind",
 }
 ASR_MODEL = None
+FRONTIER_TASKS = {
+    f"F3-{index:03d}{side}-L1" for index in range(1, 11) for side in ("A", "B")
+}
 
 
 def _transcribe(path: Path) -> str:
@@ -58,6 +68,16 @@ def _content(input_type: str, task: Path, metadata: dict[str, Any]) -> str | byt
     if input_type == "whisper":
         transcript = metadata.get("whisper_small_en")
         return transcript if transcript else _transcribe(task / "environment/clip.wav")
+    if input_type == "scribe":
+        from calltriage.run.providers.elevenlabs import transcribe
+
+        cache = RESULTS / "transcripts" / "scribe_v2" / f"{metadata['task_id']}.txt"
+        if cache.exists():
+            return cache.read_text(encoding="utf-8")
+        transcript = transcribe(task / "environment/clip.wav")
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(transcript + "\n", encoding="utf-8")
+        return transcript
     text = (task / "transcript.txt").read_text().strip()
     if metadata.get("family") in ("F4", "F5"):
         tag = (
@@ -93,11 +113,19 @@ def run_model(
     rpm: float = 60,
     workers: int = 1,
 ) -> Path:
-    if input_type not in {"audio", "whisper", "script", "script_tags"}:
+    if input_type not in {"audio", "whisper", "scribe", "script", "script_tags"}:
         raise ValueError(f"unsupported input type {input_type}")
-    if split not in {"pilot", "full"}:
+    if split not in {"pilot", "full", "frontier", "audit"}:
         raise ValueError(f"unsupported split {split}")
-    task_root = PILOT_TASKS if split == "pilot" else FULL_TASKS
+    task_root = (
+        PILOT_TASKS
+        if split == "pilot"
+        else TASKS / "audit"
+        if split == "audit"
+        else TASKS / "frontier"
+        if split == "frontier"
+        else FULL_TASKS
+    )
     if not task_root.exists():
         raise FileNotFoundError(f"No {split} tasks found under {task_root}.")
     provider = (
@@ -122,6 +150,8 @@ def run_model(
     for task in sorted(task_root.rglob("task.toml")):
         task_dir = task.parent
         metadata = json.loads((task_dir / "metadata.json").read_text())
+        if split == "frontier" and metadata["task_id"] not in FRONTIER_TASKS:
+            continue
         key = json.loads((task_dir / "tests/key.json").read_text())
         for repeat in range(repeats):
             if (metadata["task_id"], repeat) not in existing:
@@ -167,7 +197,7 @@ def run_model(
         output.open("a", encoding="utf-8") as stream,
         ThreadPoolExecutor(max_workers=workers) as pool,
     ):
-        futures = [pool.submit(evaluate, item) for item in pending]
+        futures = {pool.submit(evaluate, item): item for item in pending}
         errors = 0
         for future in as_completed(futures):
             try:
@@ -175,7 +205,8 @@ def run_model(
             except RuntimeError as error:
                 errors += 1
                 print(
-                    f"request failed; leave task uncached for retry: {error}",
+                    f"request failed for {futures[future][0].name}; "
+                    f"leave task uncached for retry: {error}",
                     file=sys.stderr,
                 )
                 continue

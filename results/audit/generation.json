@@ -1,0 +1,531 @@
+{
+  "split": "audit",
+  "seed": 2000,
+  "scenario_count": 30,
+  "levels": [
+    "L1"
+  ],
+  "fallback_styles": [],
+  "tasks": [
+    {
+      "task_id": "F1-007-L1",
+      "family": "F1",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F1-007-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F1-008-L1",
+      "family": "F1",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F1-008-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F1-022-L1",
+      "family": "F1",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F1-022-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F1-033-L1",
+      "family": "F1",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F1-033-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F1-041-L1",
+      "family": "F1",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F1-041-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F2-016-L1",
+      "family": "F2",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F2-016-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": []
+    },
+    {
+      "task_id": "F2-028-L1",
+      "family": "F2",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F2-028-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": []
+    },
+    {
+      "task_id": "F2-035-L1",
+      "family": "F2",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F2-035-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": []
+    },
+    {
+      "task_id": "F2-037-L1",
+      "family": "F2",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F2-037-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": []
+    },
+    {
+      "task_id": "F2-040-L1",
+      "family": "F2",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F2-040-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": []
+    },
+    {
+      "task_id": "F3-017A-L1",
+      "family": "F3",
+      "pair_id": "F3-017",
+      "level": "L1",
+      "audio": "tasks/audit/F3-017A-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F3-017B-L1",
+      "family": "F3",
+      "pair_id": "F3-017",
+      "level": "L1",
+      "audio": "tasks/audit/F3-017B-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F3-019B-L1",
+      "family": "F3",
+      "pair_id": "F3-019",
+      "level": "L1",
+      "audio": "tasks/audit/F3-019B-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F3-020A-L1",
+      "family": "F3",
+      "pair_id": "F3-020",
+      "level": "L1",
+      "audio": "tasks/audit/F3-020A-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F3-025A-L1",
+      "family": "F3",
+      "pair_id": "F3-025",
+      "level": "L1",
+      "audio": "tasks/audit/F3-025A-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F4-009A-L1",
+      "family": "F4",
+      "pair_id": "F4-009",
+      "level": "L1",
+      "audio": "tasks/audit/F4-009A-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F4-011B-L1",
+      "family": "F4",
+      "pair_id": "F4-011",
+      "level": "L1",
+      "audio": "tasks/audit/F4-011B-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F4-017B-L1",
+      "family": "F4",
+      "pair_id": "F4-017",
+      "level": "L1",
+      "audio": "tasks/audit/F4-017B-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F4-022B-L1",
+      "family": "F4",
+      "pair_id": "F4-022",
+      "level": "L1",
+      "audio": "tasks/audit/F4-022B-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F4-025B-L1",
+      "family": "F4",
+      "pair_id": "F4-025",
+      "level": "L1",
+      "audio": "tasks/audit/F4-025B-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F5-001A-L1",
+      "family": "F5",
+      "pair_id": "F5-001",
+      "level": "L1",
+      "audio": "tasks/audit/F5-001A-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F5-002A-L1",
+      "family": "F5",
+      "pair_id": "F5-002",
+      "level": "L1",
+      "audio": "tasks/audit/F5-002A-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F5-003B-L1",
+      "family": "F5",
+      "pair_id": "F5-003",
+      "level": "L1",
+      "audio": "tasks/audit/F5-003B-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F5-007A-L1",
+      "family": "F5",
+      "pair_id": "F5-007",
+      "level": "L1",
+      "audio": "tasks/audit/F5-007A-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F5-012A-L1",
+      "family": "F5",
+      "pair_id": "F5-012",
+      "level": "L1",
+      "audio": "tasks/audit/F5-012A-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": null,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F6-001-L1",
+      "family": "F6",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F6-001-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": false,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F6-005-L1",
+      "family": "F6",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F6-005-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": false,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F6-006-L1",
+      "family": "F6",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F6-006-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": false,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F6-028-L1",
+      "family": "F6",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F6-028-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": false,
+      "whisper_capture_issues": null
+    },
+    {
+      "task_id": "F6-030-L1",
+      "family": "F6",
+      "pair_id": null,
+      "level": "L1",
+      "audio": "tasks/audit/F6-030-L1/environment/clip.wav",
+      "checks": {
+        "duration_10_to_30_seconds": true,
+        "sample_rate_8khz": true,
+        "mono": true,
+        "loudness_in_range": true,
+        "measured_snr_within_2db": true,
+        "cue_energy_expected": true
+      },
+      "whisper_masked_field_recovered": false,
+      "whisper_capture_issues": null
+    }
+  ],
+  "task_count": 30,
+  "family_level_counts": {
+    "F1": 5,
+    "F2": 5,
+    "F3": 5,
+    "F4": 5,
+    "F5": 5,
+    "F6": 5
+  },
+  "total_clip_bytes": 7597968
+}

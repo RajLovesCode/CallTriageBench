@@ -87,9 +87,13 @@ def main() -> None:
     )
     run.add_argument("--model", required=True)
     run.add_argument(
-        "--input", required=True, choices=("audio", "whisper", "script", "script_tags")
+        "--input",
+        required=True,
+        choices=("audio", "whisper", "scribe", "script", "script_tags"),
     )
-    run.add_argument("--split", required=True, choices=("pilot", "full"))
+    run.add_argument(
+        "--split", required=True, choices=("pilot", "full", "frontier", "audit")
+    )
     run.add_argument("--repeats", type=int, default=1)
     run.add_argument("--rpm", type=float, default=60)
     run.add_argument("--workers", type=int, default=1)
