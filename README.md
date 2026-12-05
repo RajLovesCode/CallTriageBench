@@ -24,7 +24,7 @@ The headline test uses **65 matched pairs**. Each pair has:
 described in writing. It failed when it had to hear that evidence in the audio.
 The main weakness was acoustic understanding, not the written policy.
 
-### One pair in plain English
+### Example
 
 | Routine version | Emergency version |
 |---|---|
