@@ -41,9 +41,11 @@ Play, in this order:
 1. `demo/F3-002_smoke_alarm_routine.wav`
 2. `demo/F3-002_smoke_alarm_emergency.wav`
 
-These two presentation clips are ElevenLabs v3 rerenders of the same seeded
-benchmark pair. Xiaomi was rerun on these exact files; the full 260-call table
-remains the frozen benchmark corpus.
+These are presentation-quality demo renders derived from benchmark pair
+F3-002. They use ElevenLabs v3 with the Jade conversational Infinity voice,
+explicit natural delivery direction, and a real recorded smoke alarm. Xiaomi
+was rerun on these exact files; the headline metrics use the frozen 260-call
+corpus.
 
 Then show the model's identical action on both:
 
@@ -55,7 +57,7 @@ Then show the model's identical action on both:
 
 > Listen to these two calls. The words, speaker, address, and callback number
 > are identical. Only the sound changes. In the first, the right action is a
-> routine report. In the second, a carbon-monoxide alarm is sounding, so the
+> routine report. In the second, a smoke alarm is sounding, so the
 > written policy says transfer immediately. A transcript-only system must give
 > both calls the same answer. Xiaomi did exactly that: it captured every report
 > field, but filed the emergency as a vehicle break-in report.

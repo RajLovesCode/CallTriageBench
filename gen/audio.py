@@ -466,14 +466,15 @@ def render_call(
     )
     event_present = False
     background = call["background"]
-    if background in ("co_alarm_t4", "smoke_alarm_t3"):
-        cue = _temporal_alarm(size, background)
-        event_present = True
-        cue_end = duration
-    elif sounds.get(background):
+    if sounds.get(background):
         available = sounds[background]
         source_path = available[int(rng.integers(len(available)))]
-        source = _read_sound(source_path, int(5 * SPEECH_RATE), rng)
+        source_length = (
+            size
+            if background in ("co_alarm_t4", "smoke_alarm_t3")
+            else int(5 * SPEECH_RATE)
+        )
+        source = _read_sound(source_path, source_length, rng)
         cue = np.zeros(size, dtype=np.float32)
         event_present = True
         offset = int(cue_begin * SPEECH_RATE)
@@ -481,6 +482,10 @@ def render_call(
             : min(len(source), size - offset)
         ]
         cue_end = min(duration, cue_begin + len(source) / SPEECH_RATE)
+    elif background in ("co_alarm_t4", "smoke_alarm_t3"):
+        cue = _temporal_alarm(size, background)
+        event_present = True
+        cue_end = duration
     elif background == "glass_breaking":
         cue = np.zeros(size, dtype=np.float32)
         offset = int(cue_begin * SPEECH_RATE)

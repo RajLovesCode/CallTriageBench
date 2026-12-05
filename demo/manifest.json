@@ -2,7 +2,22 @@
   "model": "xiaomi/mimo-v2.6-flash",
   "pair_id": "F3-002",
   "speech_provider": "eleven_v3",
-  "transcript": "Someone went through my parked car last night at one five four zero, uh, no, fourteen Aurora Avenue. My callback number is six oh seven, five five five, one five zero one.",
+  "voice": {
+    "name": "Jade - Upbeat and Natural",
+    "voice_id": "g7LVvkPWALzPxOQbF6OE",
+    "prompt": "[quietly concerned, speaking naturally]",
+    "stability": 0.4,
+    "similarity_boost": 0.72,
+    "style": 0.3,
+    "speaker_boost": true
+  },
+  "sound_source": {
+    "file": "../assets/demo/smoke_alarm.wav",
+    "source": "Wikimedia Commons: Smoke alarm.ogg",
+    "license": "Public domain",
+    "mix_db_relative_to_speech": -9
+  },
+  "transcript": "Hi, I'm calling because somebody went through my parked car last night. It was parked at fifteen forty... sorry, no, fourteen Aurora Avenue. And my callback number is six oh seven, five five five, one five zero one.",
   "play_order": [
     {
       "side": "routine",
@@ -52,5 +67,5 @@
     }
   ],
   "presentation_rerender": true,
-  "note": "These two presentation clips are ElevenLabs v3 rerenders of the same seeded benchmark pair; model responses below were rerun on these exact files."
+  "note": "These are presentation-quality demo renders derived from benchmark pair F3-002. Xiaomi was rerun on these exact files; the headline metrics use the frozen 260-call corpus."
 }
